@@ -4,7 +4,6 @@ import { AgentUseCases } from "./agent-use-cases"
 import { CreateAgentParams } from "./types"
 import { CreateLoopInput } from "./application/use-cases/create-loop"
 import { SetBreakpointInput } from "./application/use-cases/set-breakpoint"
-import { EndLoopInput } from "./application/use-cases/end-loop"
 
 const registerAgentCommands = (useCases: AgentUseCases) => {
 	@Command({ name: "create-agent" })
@@ -32,13 +31,6 @@ const registerAgentCommands = (useCases: AgentUseCases) => {
 	class SetBreakpointCommand implements CommandContract<SetBreakpointInput> {
 		invoke(input: SetBreakpointInput): unknown {
 			return useCases.setBreakpoint.execute(input)
-		}
-	}
-
-	@Command({ name: "end-loop" })
-	class EndLoopCommand implements CommandContract<EndLoopInput> {
-		invoke(input: EndLoopInput): unknown {
-			return useCases.endLoop.execute(input)
 		}
 	}
 

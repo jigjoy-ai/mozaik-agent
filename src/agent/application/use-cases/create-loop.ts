@@ -5,7 +5,6 @@ import { LoopRecord } from "@agent/domain/loop/loop-record"
 
 export type CreateLoopInput = {
 	agentId: string
-	goal: string
 }
 
 export class CreateLoopUseCase {
@@ -19,16 +18,14 @@ export class CreateLoopUseCase {
 		if (!agent) {
 			throw new Error("Agent not found")
 		}
-		const loop = Loop.create(input.goal, input.agentId)
+		const loop = Loop.create(input.agentId)
 		await this.loopRepository.save(loop)
 		return {
 			id: loop.id,
 			assignee: loop.assignee,
-			goal: loop.goal,
 			state: loop.state,
 			completedInstructions: loop.completedInstructions,
 			pendingInstruction: loop.pendingInstruction,
-			message: loop.message,
 		}
 	}
 }

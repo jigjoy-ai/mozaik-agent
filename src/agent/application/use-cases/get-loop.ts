@@ -12,11 +12,9 @@ export class GetLoopUseCase {
 		return {
 			id: loop.id,
 			assignee: loop.assignee,
-			goal: loop.goal,
 			state: loop.state,
 			completedInstructions: loop.completedInstructions,
 			pendingInstruction: loop.pendingInstruction,
-			message: loop.message,
 		}
 	}
 }

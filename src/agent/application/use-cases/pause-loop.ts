@@ -1,5 +1,4 @@
 import { LoopRepository } from "@agent/domain/loop/loop-repository"
-import { Loop } from "@agent/domain/loop/loop"
 
 export type PauseLoopInput = {
 	loopId: string

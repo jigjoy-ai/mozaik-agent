@@ -7,7 +7,6 @@ import { InstructionRegistry } from "@agent/domain/instruction/instruction-regis
 import { AdvanceLoopInput } from "@agent/application/use-cases/advance-loop"
 import { SetBreakpointInput } from "@agent/application/use-cases/set-breakpoint"
 import { CreateLoopInput } from "@agent/application/use-cases/create-loop"
-import { EndLoopInput } from "@agent/application/use-cases/end-loop"
 import { LoopRecord } from "@agent/domain/loop/loop-record"
 import { PauseLoopInput } from "./application/use-cases/pause-loop"
 import { AgentRecord } from "@agent/domain/agent/record"
@@ -31,7 +30,6 @@ type AgentModule = {
 	setBreakpoint: (input: SetBreakpointInput) => Promise<void>
 	createLoop: (input: CreateLoopInput) => Promise<LoopRecord>
 	getLoop: (id: string) => Promise<LoopRecord>
-	endLoop: (input: EndLoopInput) => Promise<void>
 	pauseLoop: (input: PauseLoopInput) => Promise<void>
 }
 
