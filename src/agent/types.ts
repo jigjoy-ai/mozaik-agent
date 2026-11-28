@@ -3,7 +3,6 @@ import { GenerativeModel } from "@agent/domain/inference/generative-model"
 import { AgentRepository } from "@agent/domain/agent/agent-repository"
 import { LoopRepository } from "@agent/domain/loop/loop-repository"
 import { Tool, ToolDefinition } from "@agent/domain/inference/tool"
-import { Agent } from "@agent/domain/agent/agent"
 import { InstructionRegistry } from "@agent/domain/instruction/instruction-registry"
 import { AdvanceLoopInput } from "@agent/application/use-cases/advance-loop"
 import { SetBreakpointInput } from "@agent/application/use-cases/set-breakpoint"
@@ -11,6 +10,7 @@ import { CreateLoopInput } from "@agent/application/use-cases/create-loop"
 import { EndLoopInput } from "@agent/application/use-cases/end-loop"
 import { LoopRecord } from "@agent/domain/loop/loop-record"
 import { PauseLoopInput } from "./application/use-cases/pause-loop"
+import { AgentRecord } from "@agent/domain/agent/record"
 
 type InferenceRunnerConfig = {
 	supportedModels?: GenerativeModel[]
@@ -25,7 +25,7 @@ type AgentModuleConfig = {
 }
 
 type AgentModule = {
-	createAgent: (input: CreateAgentParams) => Promise<Agent>
+	createAgent: (input: CreateAgentParams) => Promise<AgentRecord>
 	registerTool: (name: string, tool: Tool) => void
 	advanceLoop: (input: AdvanceLoopInput) => Promise<void>
 	setBreakpoint: (input: SetBreakpointInput) => Promise<void>

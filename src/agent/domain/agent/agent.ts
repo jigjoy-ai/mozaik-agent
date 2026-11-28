@@ -4,38 +4,38 @@ import type { ToolDefinition } from "@agent/domain/inference/tool"
 import { UuidGenerator } from "@util/uuid-generator"
 
 export class Agent {
-	private _id: string
-	private _name: string
-	private _instruction: string
-	private _memory: Memory
-	private _tools: ToolDefinition[]
+	private id: string
+	private name: string
+	private instruction: string
+	private memory: Memory
+	private tools: ToolDefinition[]
 
 	constructor(id: string, name: string, instruction: string, tools: ToolDefinition[], memory: Memory) {
-		this._id = id
-		this._name = name
-		this._instruction = instruction
-		this._memory = memory
-		this._tools = tools
+		this.id = id
+		this.name = name
+		this.instruction = instruction
+		this.memory = memory
+		this.tools = tools
 	}
 
-	get id(): string {
-		return this._id
+	getId(): string {
+		return this.id
 	}
 
-	get name(): string {
-		return this._name
+	getName(): string {
+		return this.name
 	}
 
-	get instruction(): string {
-		return this._instruction
+	getInstruction(): string {
+		return this.instruction
 	}
 
-	get tools(): ToolDefinition[] {
-		return this._tools
+	getTools(): ToolDefinition[] {
+		return this.tools
 	}
 
-	get memory(): Memory {
-		return this._memory
+	getMemory(): Memory {
+		return this.memory
 	}
 
 	static create({

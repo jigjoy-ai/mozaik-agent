@@ -7,11 +7,12 @@ import {
 	applyPolicy,
 } from "@jigjoy/mozaik-rule-engine"
 import { initAgentModule, resolveAgentModule } from "../../src"
-import type { Agent, CreateAgentParams, LoopRecord } from "../../src"
+import type { CreateAgentParams, LoopRecord } from "../../src"
 import type { AdvanceLoopInput } from "../../src/agent/application/use-cases/advance-loop"
 import type { CreateLoopInput } from "../../src/agent/application/use-cases/create-loop"
 import type { EndLoopInput } from "../../src/agent/application/use-cases/end-loop"
 import type { SetBreakpointInput } from "../../src/agent/application/use-cases/set-breakpoint"
+import { AgentRecord } from "@agent/domain/agent/record"
 
 // Each step is its own policy, because applyPolicy runs one command.
 // create-agent, then create-loop, then set-breakpoint, then advance-loop or end-loop.
@@ -176,7 +177,7 @@ async function main() {
 		approved: false,
 	}
 
-	const agent = (await applyPolicy(createAgentPolicy, session)) as Agent
+	const agent = (await applyPolicy(createAgentPolicy, session)) as AgentRecord
 	session.agentId = agent.id
 
 	const decide = async (input: { toolName: string; command: string; approved: boolean }): Promise<void> => {
