@@ -25,7 +25,7 @@ export class Loop {
 		this.completedInstructions = completedInstructions
 	}
 
-	setInstruction(instruction: InstructionRecord): void {
+	setBreakpoint(instruction: InstructionRecord): void {
 		if (this.pendingInstruction) {
 			throw new Error("An instruction is already pending")
 		}

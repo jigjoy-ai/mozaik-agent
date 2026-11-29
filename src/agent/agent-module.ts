@@ -20,7 +20,7 @@ function initAgentModule(config: AgentModuleConfig = {}) {
 			dependencies.toolRegistry.registerTool(name, tool)
 		},
 		advanceLoop: (input) => useCases.advanceLoop.execute(input),
-		setInstruction: (input) => useCases.setInstruction.execute(input),
+		setBreakpoint: (input) => useCases.setBreakpoint.execute(input),
 		createLoop: (input) => useCases.createLoop.execute(input),
 		getLoop: (id) => useCases.getLoop.execute(id),
 		pauseLoop: (input) => useCases.pauseLoop.execute(input),
