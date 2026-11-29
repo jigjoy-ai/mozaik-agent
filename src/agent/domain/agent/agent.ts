@@ -1,21 +1,21 @@
-import { Memory } from "@agent/domain/agent/memory"
 import { AgentRecord } from "@agent/domain/agent/record"
 import type { ToolDefinition } from "@agent/domain/inference/tool"
 import { UuidGenerator } from "@util/uuid-generator"
+import { Context } from "../inference/context"
 
 export class Agent {
 	private id: string
 	private name: string
 	private instruction: string
-	private memory: Memory
 	private tools: ToolDefinition[]
+	private context: Context
 
-	constructor(id: string, name: string, instruction: string, tools: ToolDefinition[], memory: Memory) {
+	constructor(id: string, name: string, instruction: string, tools: ToolDefinition[], context: Context) {
 		this.id = id
 		this.name = name
 		this.instruction = instruction
-		this.memory = memory
 		this.tools = tools
+		this.context = context
 	}
 
 	getId(): string {
@@ -34,26 +34,24 @@ export class Agent {
 		return this.tools
 	}
 
-	getMemory(): Memory {
-		return this.memory
+	getContext(): Context {
+		return this.context
 	}
 
-	static create({
-		name,
-		instruction,
-		tools,
-		memory,
-	}: {
-		name: string
-		instruction: string
-		tools: ToolDefinition[]
-		memory: Memory
-	}): Agent {
+	static create({ name, instruction, tools }: { name: string; instruction: string; tools: ToolDefinition[] }): Agent {
 		const id = UuidGenerator.generate()
-		return new Agent(id, name, instruction, tools, memory)
+		const context: Context = {
+			items: [
+				{
+					type: "system_message",
+					text: instruction,
+				},
+			],
+		}
+		return new Agent(id, name, instruction, tools, context)
 	}
 
 	static rehydrate(record: AgentRecord): Agent {
-		return new Agent(record.id, record.name, record.instruction, record.tools, record.memory)
+		return new Agent(record.id, record.name, record.instruction, record.tools, record.context)
 	}
 }

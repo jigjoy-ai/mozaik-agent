@@ -6,32 +6,26 @@ export type LoopStateId = "idle" | "awaiting_result" | "completed" | "stopped" |
 
 export class Loop {
 	id: string
-	goal: string
 	assignee: string
 	state: LoopStateId
-	message: string | undefined
 	pendingInstruction: InstructionRecord | undefined
 	completedInstructions: InstructionRecord[]
 
 	private constructor(
 		id: string,
-		goal: string,
 		assignee: string,
 		state: LoopStateId,
-		message: string | undefined,
 		pendingInstruction: InstructionRecord | undefined,
 		completedInstructions: InstructionRecord[],
 	) {
 		this.id = id
-		this.goal = goal
 		this.assignee = assignee
 		this.state = state
-		this.message = message
 		this.pendingInstruction = pendingInstruction
 		this.completedInstructions = completedInstructions
 	}
 
-	setBreakpoint(instruction: InstructionRecord): void {
+	setInstruction(instruction: InstructionRecord): void {
 		if (this.pendingInstruction) {
 			throw new Error("An instruction is already pending")
 		}
@@ -76,23 +70,16 @@ export class Loop {
 		this.state = "stopped"
 	}
 
-	end(message: string): void {
-		this.message = message
-		this.state = "completed"
-	}
-
-	static create(goal: string, assignee: string): Loop {
+	static create(assignee: string): Loop {
 		const id = UuidGenerator.generate()
-		return new Loop(id, goal, assignee, "idle", undefined, undefined, [])
+		return new Loop(id, assignee, "idle", undefined, [])
 	}
 
 	static rehydrate(record: LoopRecord): Loop {
 		return new Loop(
 			record.id,
-			record.goal,
 			record.assignee,
 			record.state,
-			record.message,
 			record.pendingInstruction,
 			record.completedInstructions,
 		)
