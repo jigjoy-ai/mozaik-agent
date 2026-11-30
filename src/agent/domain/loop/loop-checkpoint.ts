@@ -1,10 +1,10 @@
 import { LoopStateId } from "@agent/domain/loop/loop"
-import { InstructionRecord } from "@agent/domain/loop/loop-breakpoint"
+import { InstructionRecord } from "@agent/domain/loop/instruction-record"
 
-export type LoopRecord = {
+export type LoopCheckpoint = {
 	id: string
 	assignee: string
 	state: LoopStateId
 	pendingInstruction?: InstructionRecord
-	completedInstructions: InstructionRecord[]
+	reasonOfTermination?: string
 }

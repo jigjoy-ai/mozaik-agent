@@ -1,7 +1,8 @@
-import { ToolCallResultItem } from "../inference/context"
+import { ContextItem } from "../inference/context"
 import { Instruction } from "./instruction"
 
 export type ToolCallParams = {
+	readonly requestId: string
 	readonly toolName: string
 	readonly toolArguments: string
 }
@@ -14,7 +15,7 @@ export type ToolCallBreakpoint = {
 
 export type ToolCallResult = {
 	readonly type: "tool_call_output"
-	items: ToolCallResultItem[]
+	items: ContextItem[]
 }
 
 export abstract class ToolCallInstruction extends Instruction {

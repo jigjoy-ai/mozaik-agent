@@ -1,10 +1,10 @@
-import { LoopRecord } from "@agent/domain/loop/loop-record"
+import { LoopCheckpoint } from "@agent/domain/loop/loop-checkpoint"
 import { LoopRepository } from "@agent/domain/loop/loop-repository"
 
 export class GetLoopUseCase {
 	constructor(private readonly loopRepository: LoopRepository) {}
 
-	async execute(id: string): Promise<LoopRecord> {
+	async execute(id: string): Promise<LoopCheckpoint> {
 		const loop = await this.loopRepository.findById(id)
 		if (!loop) {
 			throw new Error("Loop not found")
@@ -13,7 +13,6 @@ export class GetLoopUseCase {
 			id: loop.id,
 			assignee: loop.assignee,
 			state: loop.state,
-			completedInstructions: loop.completedInstructions,
 			pendingInstruction: loop.pendingInstruction,
 		}
 	}

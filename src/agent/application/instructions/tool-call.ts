@@ -4,6 +4,8 @@ import { ToolRegistry } from "@agent/domain/tool-registry"
 import { Tool } from "@agent/domain/inference/tool"
 
 export class ToolCall implements ToolCallInstruction {
+	type = "tool_call"
+
 	constructor(private readonly toolRegistry: ToolRegistry) {}
 
 	async run(input: ToolCallParams): Promise<ToolCallResult> {
@@ -22,12 +24,30 @@ export class ToolCall implements ToolCallInstruction {
 			const resultText = typeof result === "string" ? result : JSON.stringify(result)
 			return {
 				type: "tool_call_output",
-				result: resultText,
+				items: [
+					{
+						type: "tool_call_result",
+						requestId: input.requestId,
+						result: {
+							type: "input_text",
+							text: resultText,
+						},
+					},
+				],
 			}
 		} catch (error) {
 			return {
 				type: "tool_call_output",
-				result: `Error calling tool: ${error}`,
+				items: [
+					{
+						type: "tool_call_result",
+						requestId: input.requestId,
+						result: {
+							type: "input_text",
+							text: `Error calling tool: ${error}`,
+						},
+					},
+				],
 			}
 		}
 	}

@@ -1,4 +1,4 @@
-import { InstructionRecord } from "@agent/domain/loop/loop-breakpoint"
+import { InstructionRecord } from "@agent/domain/loop/instruction-record"
 import { LoopRepository } from "@agent/domain/loop/loop-repository"
 
 export type SetBreakpointInput = {

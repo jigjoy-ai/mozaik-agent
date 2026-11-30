@@ -5,6 +5,8 @@ import { InferenceInstruction } from "@agent/domain/instruction/inference"
 import { SemanticEvent } from "@util/semantic-event"
 
 export class Inference implements InferenceInstruction {
+	type = "inference"
+
 	constructor(
 		private readonly supportedModels: GenerativeModel[],
 		private readonly requestValidator: InferenceInstructionValidator,

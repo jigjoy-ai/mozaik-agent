@@ -2,6 +2,7 @@ import { AgentRecord } from "@agent/domain/agent/record"
 import type { ToolDefinition } from "@agent/domain/inference/tool"
 import { UuidGenerator } from "@util/uuid-generator"
 import { Context } from "../inference/context"
+import { InstructionResult } from "../instruction/instruction"
 
 export class Agent {
 	private id: string
@@ -36,6 +37,10 @@ export class Agent {
 
 	getContext(): Context {
 		return this.context
+	}
+
+	updateContext(result: InstructionResult): void {
+		this.context.items.push(...result.items)
 	}
 
 	static create({ name, instruction, tools }: { name: string; instruction: string; tools: ToolDefinition[] }): Agent {

@@ -1,7 +1,7 @@
 import { Loop } from "@agent/domain/loop/loop"
 import { LoopRepository } from "@agent/domain/loop/loop-repository"
 import { AgentRepository } from "@agent/domain/agent/agent-repository"
-import { LoopRecord } from "@agent/domain/loop/loop-record"
+import { LoopCheckpoint } from "@agent/domain/loop/loop-checkpoint"
 
 export type CreateLoopInput = {
 	agentId: string
@@ -13,7 +13,7 @@ export class CreateLoopUseCase {
 		private readonly loopRepository: LoopRepository,
 	) {}
 
-	async execute(input: CreateLoopInput): Promise<LoopRecord> {
+	async execute(input: CreateLoopInput): Promise<LoopCheckpoint> {
 		const agent = await this.agentRepository.findById(input.agentId)
 		if (!agent) {
 			throw new Error("Agent not found")
@@ -24,7 +24,6 @@ export class CreateLoopUseCase {
 			id: loop.id,
 			assignee: loop.assignee,
 			state: loop.state,
-			completedInstructions: loop.completedInstructions,
 			pendingInstruction: loop.pendingInstruction,
 		}
 	}

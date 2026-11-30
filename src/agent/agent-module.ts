@@ -23,7 +23,7 @@ function initAgentModule(config: AgentModuleConfig = {}) {
 		setBreakpoint: (input) => useCases.setBreakpoint.execute(input),
 		createLoop: (input) => useCases.createLoop.execute(input),
 		getLoop: (id) => useCases.getLoop.execute(id),
-		pauseLoop: (input) => useCases.pauseLoop.execute(input),
+		stopLoop: (input) => useCases.stopLoop.execute(input),
 	}
 }
 

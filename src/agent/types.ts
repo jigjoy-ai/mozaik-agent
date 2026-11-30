@@ -7,9 +7,10 @@ import { InstructionRegistry } from "@agent/domain/instruction/instruction-regis
 import { AdvanceLoopInput } from "@agent/application/use-cases/advance-loop"
 import { SetBreakpointInput } from "@agent/application/use-cases/set-breakpoint"
 import { CreateLoopInput } from "@agent/application/use-cases/create-loop"
-import { LoopRecord } from "@agent/domain/loop/loop-record"
-import { PauseLoopInput } from "./application/use-cases/pause-loop"
+import { LoopCheckpoint } from "@agent/domain/loop/loop-checkpoint"
+import { StopLoopInput } from "./application/use-cases/stop-loop"
 import { AgentRecord } from "@agent/domain/agent/record"
+import { LoopHistoryRepository } from "@agent/domain/loop/loop-history-repository"
 
 type InferenceRunnerConfig = {
 	supportedModels?: GenerativeModel[]
@@ -19,6 +20,7 @@ type InferenceRunnerConfig = {
 type AgentModuleConfig = {
 	agentRepository?: AgentRepository
 	loopRepository?: LoopRepository
+	loopHistoryRepository?: LoopHistoryRepository
 	inferenceRunnerConfig?: InferenceRunnerConfig
 	memoryFactory?: MemoryFactory
 }
@@ -28,9 +30,9 @@ type AgentModule = {
 	registerTool: (name: string, tool: Tool) => void
 	advanceLoop: (input: AdvanceLoopInput) => Promise<void>
 	setBreakpoint: (input: SetBreakpointInput) => Promise<void>
-	createLoop: (input: CreateLoopInput) => Promise<LoopRecord>
-	getLoop: (id: string) => Promise<LoopRecord>
-	pauseLoop: (input: PauseLoopInput) => Promise<void>
+	createLoop: (input: CreateLoopInput) => Promise<LoopCheckpoint>
+	getLoop: (id: string) => Promise<LoopCheckpoint>
+	stopLoop: (input: StopLoopInput) => Promise<void>
 }
 
 type CreateAgentParams = {
