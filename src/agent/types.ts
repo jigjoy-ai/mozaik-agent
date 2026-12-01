@@ -11,6 +11,7 @@ import { LoopCheckpoint } from "@agent/domain/loop/loop-checkpoint"
 import { StopLoopInput } from "./application/use-cases/stop-loop"
 import { AgentRecord } from "@agent/domain/agent/record"
 import { LoopHistoryRepository } from "@agent/domain/loop/loop-history-repository"
+import { UndoInput } from "./application/use-cases/undo"
 
 type InferenceRunnerConfig = {
 	supportedModels?: GenerativeModel[]
@@ -28,9 +29,10 @@ type AgentModuleConfig = {
 type AgentModule = {
 	createAgent: (input: CreateAgentParams) => Promise<AgentRecord>
 	registerTool: (name: string, tool: Tool) => void
-	advanceLoop: (input: AdvanceLoopInput) => Promise<void>
-	setBreakpoint: (input: SetBreakpointInput) => Promise<void>
+	advanceLoop: (input: AdvanceLoopInput) => Promise<LoopCheckpoint>
+	setBreakpoint: (input: SetBreakpointInput) => Promise<LoopCheckpoint>
 	createLoop: (input: CreateLoopInput) => Promise<LoopCheckpoint>
+	undo: (input: UndoInput) => Promise<LoopCheckpoint>
 	getLoop: (id: string) => Promise<LoopCheckpoint>
 	stopLoop: (input: StopLoopInput) => Promise<void>
 }

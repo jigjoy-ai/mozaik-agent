@@ -5,18 +5,20 @@ import { GetLoopUseCase } from "./application/use-cases/get-loop"
 import { StopLoopUseCase } from "./application/use-cases/stop-loop"
 import { SetBreakpointUseCase } from "./application/use-cases/set-breakpoint"
 import type { AgentDependencies } from "./agent-dependencies"
+import { UndoUseCase } from "./application/use-cases/undo"
 
 export function createAgentUseCases(deps: AgentDependencies) {
 	return {
 		createAgent: new CreateAgentUseCase(deps.agentRepository),
-		createLoop: new CreateLoopUseCase(deps.agentRepository, deps.loopRepository),
+		createLoop: new CreateLoopUseCase(deps.agentRepository, deps.loopRepository, deps.loopHistoryRepository),
 		advanceLoop: new AdvanceLoopUseCase(
 			deps.agentRepository,
 			deps.loopRepository,
 			deps.loopHistoryRepository,
 			deps.instructionRegistry,
 		),
-		setBreakpoint: new SetBreakpointUseCase(deps.loopRepository),
+		undo: new UndoUseCase(deps.agentRepository, deps.loopRepository, deps.loopHistoryRepository),
+		setBreakpoint: new SetBreakpointUseCase(deps.loopRepository, deps.loopHistoryRepository),
 		getLoop: new GetLoopUseCase(deps.loopRepository),
 		stopLoop: new StopLoopUseCase(deps.loopRepository),
 	}

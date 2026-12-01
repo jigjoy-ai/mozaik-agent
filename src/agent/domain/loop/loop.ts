@@ -84,6 +84,14 @@ export class Loop {
 		return new Loop(id, agent, "idle", undefined, undefined)
 	}
 
+	setCheckpoint(checkpoint: LoopCheckpoint): void {
+		this.id = checkpoint.id
+		this.agent = checkpoint.agent
+		this.state = checkpoint.state
+		this.pendingInstruction = checkpoint.pendingInstruction
+		this.reasonOfTermination = checkpoint.reasonOfTermination
+	}
+
 	getCheckpoint(): LoopCheckpoint {
 		return {
 			id: this.id,

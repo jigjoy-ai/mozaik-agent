@@ -6,6 +6,7 @@ import { LoopHistory } from "@agent/domain/loop/loop-history"
 import { AgentRepository } from "@agent/domain/agent/agent-repository"
 import { Agent } from "@agent/domain/agent/agent"
 import { InstructionResult } from "@agent/domain/instruction/instruction"
+import { LoopCheckpoint } from "@agent/domain/loop/loop-checkpoint"
 
 export type AdvanceLoopInput = {
 	loopId: string
@@ -19,7 +20,7 @@ export class AdvanceLoopUseCase {
 		private readonly instructionRegistry: InstructionRegistry,
 	) {}
 
-	async execute(input: AdvanceLoopInput): Promise<void> {
+	async execute(input: AdvanceLoopInput): Promise<LoopCheckpoint> {
 		const loop: Loop | undefined = await this.loopRepository.findById(input.loopId)
 		const history: LoopHistory | undefined = await this.loopHistoryRepository.get(input.loopId)
 		if (!loop) {
@@ -45,6 +46,7 @@ export class AdvanceLoopUseCase {
 			throw new Error("Instruction not found")
 		}
 
+		loop.continue()
 		const result: InstructionResult = await instruction.run(pendingInstruction.parameters)
 
 		agent.updateContext(result)
@@ -53,11 +55,21 @@ export class AdvanceLoopUseCase {
 
 		loop.resolveBreakpoint(pendingInstruction)
 
+		loop.setCheckpoint({
+			id: loop.id,
+			agent: agent.toRecord(),
+			state: loop.state,
+			pendingInstruction: pendingInstruction,
+			reasonOfTermination: loop.reasonOfTermination,
+		})
+
 		history.append(loop.getCheckpoint())
 
 		const saveHistoryPromise = this.loopHistoryRepository.save(loop.id, history)
 		const saveLoopPromise = this.loopRepository.save(loop)
 
 		await Promise.all([saveHistoryPromise, saveLoopPromise])
+
+		return loop.getCheckpoint()
 	}
 }

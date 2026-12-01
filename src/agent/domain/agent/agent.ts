@@ -40,7 +40,9 @@ export class Agent {
 	}
 
 	updateContext(result: InstructionResult): void {
-		this.context.items.push(...result.items)
+		this.context = {
+			items: [...this.context.items, ...result.items],
+		}
 	}
 
 	toRecord(): AgentRecord {
@@ -51,6 +53,13 @@ export class Agent {
 			tools: this.tools,
 			context: this.context,
 		}
+	}
+
+	restore(record: AgentRecord): void {
+		this.name = record.name
+		this.instruction = record.instruction
+		this.tools = structuredClone(record.tools)
+		this.context = structuredClone(record.context)
 	}
 
 	static create({ name, instruction, tools }: { name: string; instruction: string; tools: ToolDefinition[] }): Agent {

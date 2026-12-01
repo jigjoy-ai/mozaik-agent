@@ -2,13 +2,14 @@ import { LoopCheckpoint } from "./loop-checkpoint"
 
 export class LoopHistory {
 	private readonly checkpoints: LoopCheckpoint[]
-	private currentIndex: number = -1
+	private currentIndex: number = 0
 
 	constructor(checkpoints: readonly LoopCheckpoint[] = []) {
 		this.checkpoints = structuredClone([...checkpoints])
 	}
 
 	append(checkpoint: LoopCheckpoint): void {
+		this.checkpoints.splice(this.currentIndex + 1)
 		this.checkpoints.push(structuredClone(checkpoint))
 		this.currentIndex = this.checkpoints.length - 1
 	}

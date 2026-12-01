@@ -11,7 +11,7 @@ export class GetLoopUseCase {
 		}
 		return {
 			id: loop.id,
-			assignee: loop.assignee,
+			agent: loop.agent,
 			state: loop.state,
 			pendingInstruction: loop.pendingInstruction,
 		}

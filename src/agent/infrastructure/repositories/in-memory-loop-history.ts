@@ -4,11 +4,11 @@ import { LoopHistoryRepository } from "@agent/domain/loop/loop-history-repositor
 export class InMemoryLoopHistoryRepository implements LoopHistoryRepository {
 	private readonly loopHistory: Record<string, LoopHistory> = {}
 
-	save(loopId: string, history: LoopHistory): void {
+	save(loopId: string, history: LoopHistory): Promise<void> {
 		this.loopHistory[loopId] = history
+		return Promise.resolve()
 	}
-
-	get(loopId: string): LoopHistory {
-		return this.loopHistory[loopId]
+	get(loopId: string): Promise<LoopHistory> {
+		return Promise.resolve(this.loopHistory[loopId])
 	}
 }

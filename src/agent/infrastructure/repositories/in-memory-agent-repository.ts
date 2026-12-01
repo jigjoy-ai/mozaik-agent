@@ -2,19 +2,19 @@ import { Agent } from "@agent/domain/agent/agent"
 import { AgentRepository } from "@agent/domain/agent/agent-repository"
 
 export class InMemoryAgentRepository implements AgentRepository {
-	private readonly agents: Agent[] = []
+	private readonly agents: Map<string, Agent> = new Map()
 
 	exists(id: string): Promise<boolean> {
-		return Promise.resolve(this.agents.some((agent) => agent.id === id))
+		return Promise.resolve(this.agents.has(id))
 	}
 	findById(id: string): Promise<Agent | undefined> {
-		return Promise.resolve(this.agents.find((agent) => agent.id === id))
+		return Promise.resolve(this.agents.get(id))
 	}
 	findAll(): Promise<Agent[]> {
-		return Promise.resolve(this.agents)
+		return Promise.resolve(Array.from(this.agents.values()))
 	}
 
 	async save(agent: Agent): Promise<void> {
-		this.agents.push(agent)
+		this.agents.set(agent.getId(), agent)
 	}
 }

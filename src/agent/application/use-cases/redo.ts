@@ -1,4 +1,5 @@
 import { Loop } from "@agent/domain/loop/loop"
+import { LoopCheckpoint } from "@agent/domain/loop/loop-checkpoint"
 import { LoopHistoryRepository } from "@agent/domain/loop/loop-history-repository"
 import { LoopRepository } from "@agent/domain/loop/loop-repository"
 
@@ -12,13 +13,13 @@ export class RedoUseCase {
 		private readonly loopHistoryRepository: LoopHistoryRepository,
 	) {}
 
-	async execute(input: RedoInput): Promise<void> {
+	async execute(input: RedoInput): Promise<LoopCheckpoint> {
 		const loop: Loop | undefined = await this.loopRepository.findById(input.loopId)
 		if (!loop) {
 			throw new Error("Loop not found")
 		}
 
-		const loopHistory = this.loopHistoryRepository.get(input.loopId)
+		const loopHistory = await this.loopHistoryRepository.get(input.loopId)
 		if (!loopHistory) {
 			throw new Error("Loop history not found")
 		}
@@ -35,5 +36,7 @@ export class RedoUseCase {
 		loop.setBreakpoint(checkpoint.pendingInstruction)
 
 		this.loopRepository.save(loop)
+
+		return checkpoint
 	}
 }
