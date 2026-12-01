@@ -43,6 +43,16 @@ export class Agent {
 		this.context.items.push(...result.items)
 	}
 
+	toRecord(): AgentRecord {
+		return {
+			id: this.id,
+			name: this.name,
+			instruction: this.instruction,
+			tools: this.tools,
+			context: this.context,
+		}
+	}
+
 	static create({ name, instruction, tools }: { name: string; instruction: string; tools: ToolDefinition[] }): Agent {
 		const id = UuidGenerator.generate()
 		const context: Context = {

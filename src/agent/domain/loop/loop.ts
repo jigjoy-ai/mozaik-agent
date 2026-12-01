@@ -1,26 +1,29 @@
 import { InstructionRecord } from "@agent/domain/loop/instruction-record"
 import { UuidGenerator } from "@util/uuid-generator"
 import { LoopCheckpoint } from "./loop-checkpoint"
+import { AgentRecord } from "../agent/record"
 
 export type LoopStateId = "idle" | "awaiting_result" | "completed" | "stopped"
 
 export class Loop {
 	id: string
-	assignee: string
+	agent: AgentRecord
 	state: LoopStateId
 	pendingInstruction: InstructionRecord | undefined
 	reasonOfTermination: string | undefined
 
 	private constructor(
 		id: string,
-		assignee: string,
+		agent: AgentRecord,
 		state: LoopStateId,
 		pendingInstruction: InstructionRecord | undefined,
+		reasonOfTermination: string | undefined,
 	) {
 		this.id = id
-		this.assignee = assignee
+		this.agent = agent
 		this.state = state
 		this.pendingInstruction = pendingInstruction
+		this.reasonOfTermination = reasonOfTermination
 	}
 
 	setBreakpoint(instruction: InstructionRecord): void {
@@ -65,10 +68,6 @@ export class Loop {
 		this.state = "awaiting_result"
 	}
 
-	handoff(recipientId: string): void {
-		this.assignee = recipientId
-	}
-
 	stop(reason: string): void {
 		this.state = "stopped"
 		this.reasonOfTermination = reason
@@ -80,15 +79,15 @@ export class Loop {
 		}
 	}
 
-	static create(assignee: string): Loop {
+	static create(agent: AgentRecord): Loop {
 		const id = UuidGenerator.generate()
-		return new Loop(id, assignee, "idle", undefined)
+		return new Loop(id, agent, "idle", undefined, undefined)
 	}
 
 	getCheckpoint(): LoopCheckpoint {
 		return {
 			id: this.id,
-			assignee: this.assignee,
+			agent: this.agent,
 			state: this.state,
 			pendingInstruction: this.pendingInstruction,
 			reasonOfTermination: this.reasonOfTermination,
@@ -96,6 +95,12 @@ export class Loop {
 	}
 
 	static rehydrate(checkpoint: LoopCheckpoint): Loop {
-		return new Loop(checkpoint.id, checkpoint.assignee, checkpoint.state, checkpoint.pendingInstruction)
+		return new Loop(
+			checkpoint.id,
+			checkpoint.agent,
+			checkpoint.state,
+			checkpoint.pendingInstruction,
+			checkpoint.reasonOfTermination,
+		)
 	}
 }

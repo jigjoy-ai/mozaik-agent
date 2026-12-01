@@ -30,7 +30,7 @@ export class AdvanceLoopUseCase {
 			throw new Error("Loop history not found")
 		}
 
-		const agent: Agent | undefined = await this.agentRepository.findById(loop.assignee)
+		const agent: Agent | undefined = await this.agentRepository.findById(loop.agent.id)
 		if (!agent) {
 			throw new Error("Agent not found")
 		}

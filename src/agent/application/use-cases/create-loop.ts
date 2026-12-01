@@ -18,11 +18,13 @@ export class CreateLoopUseCase {
 		if (!agent) {
 			throw new Error("Agent not found")
 		}
-		const loop = Loop.create(input.agentId)
+
+		const agentRecord = agent.toRecord()
+		const loop = Loop.create(agentRecord)
 		await this.loopRepository.save(loop)
 		return {
 			id: loop.id,
-			assignee: loop.assignee,
+			agent: agentRecord,
 			state: loop.state,
 			pendingInstruction: loop.pendingInstruction,
 		}

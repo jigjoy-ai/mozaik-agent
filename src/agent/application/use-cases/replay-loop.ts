@@ -14,7 +14,7 @@ export class ReplayLoopUseCase {
 	) {}
 
 	async execute(input: ReplayLoopInput): Promise<void> {
-		const loopHistory: LoopHistory | undefined = this.loopHistoryRepository.get(input.loopId)
+		const loopHistory: LoopHistory | undefined = await this.loopHistoryRepository.get(input.loopId)
 		if (!loopHistory) {
 			throw new Error("Loop history not found")
 		}
