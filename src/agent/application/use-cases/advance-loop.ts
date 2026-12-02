@@ -46,7 +46,6 @@ export class AdvanceLoopUseCase {
 			throw new Error("Instruction not found")
 		}
 
-		loop.continue()
 		const result: InstructionResult = await instruction.run(pendingInstruction.parameters)
 
 		agent.updateContext(result)
@@ -58,9 +57,7 @@ export class AdvanceLoopUseCase {
 		loop.setCheckpoint({
 			id: loop.id,
 			agent: agent.toRecord(),
-			state: loop.state,
 			pendingInstruction: pendingInstruction,
-			reasonOfTermination: loop.reasonOfTermination,
 		})
 
 		history.append(loop.getCheckpoint())

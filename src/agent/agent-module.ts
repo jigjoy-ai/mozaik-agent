@@ -24,7 +24,6 @@ function initAgentModule(config: AgentModuleConfig = {}) {
 		createLoop: (input) => useCases.createLoop.execute(input),
 		undo: (input) => useCases.undo.execute(input),
 		getLoop: (id) => useCases.getLoop.execute(id),
-		stopLoop: (input) => useCases.stopLoop.execute(input),
 	}
 }
 

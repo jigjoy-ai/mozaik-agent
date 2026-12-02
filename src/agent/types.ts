@@ -8,7 +8,6 @@ import { AdvanceLoopInput } from "@agent/application/use-cases/advance-loop"
 import { SetBreakpointInput } from "@agent/application/use-cases/set-breakpoint"
 import { CreateLoopInput } from "@agent/application/use-cases/create-loop"
 import { LoopCheckpoint } from "@agent/domain/loop/loop-checkpoint"
-import { StopLoopInput } from "./application/use-cases/stop-loop"
 import { AgentRecord } from "@agent/domain/agent/record"
 import { LoopHistoryRepository } from "@agent/domain/loop/loop-history-repository"
 import { UndoInput } from "./application/use-cases/undo"
@@ -34,7 +33,6 @@ type AgentModule = {
 	createLoop: (input: CreateLoopInput) => Promise<LoopCheckpoint>
 	undo: (input: UndoInput) => Promise<LoopCheckpoint>
 	getLoop: (id: string) => Promise<LoopCheckpoint>
-	stopLoop: (input: StopLoopInput) => Promise<void>
 }
 
 type CreateAgentParams = {

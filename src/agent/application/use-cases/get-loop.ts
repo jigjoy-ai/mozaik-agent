@@ -12,7 +12,6 @@ export class GetLoopUseCase {
 		return {
 			id: loop.id,
 			agent: loop.agent,
-			state: loop.state,
 			pendingInstruction: loop.pendingInstruction,
 		}
 	}
