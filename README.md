@@ -174,13 +174,13 @@ The breakpoint is not just a debugging feature. It is a **programmable decision 
 ## Using it
 
 ```bash
-npm install @mozaik-ai/core
+npm install @jigjoy/mozaik-agent
 ```
 
 The application creates an agent and a Loop, puts an instruction at the breakpoint, and decides when it runs:
 
 ```ts
-import { initAgentModule, resolveAgentModule } from "@mozaik-ai/core"
+import { initAgentModule, resolveAgentModule } from "@jigjoy/mozaik-agent"
 
 initAgentModule()
 const { createAgent, createLoop, setBreakpoint, advanceLoop, getLoop, endLoop } = resolveAgentModule()
@@ -194,6 +194,7 @@ await setBreakpoint({
 		type: "inference",
 		parameters: {
 			model: "claude-sonnet-5-5",
+			maxOutputTokens: 1024, // Anthropic requires it on every request
 			context: { items: [{ type: "user_message", text: loop.goal }] },
 		},
 	},
