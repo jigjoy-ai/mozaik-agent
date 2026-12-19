@@ -23,7 +23,7 @@ export class CreateLoopUseCase {
 		}
 
 		const agentRecord = agent.toRecord()
-		const loop = Loop.create(agentRecord)
+		const loop = Loop.create()
 		await this.loopRepository.save(loop)
 
 		const loopHistory = new LoopHistory()

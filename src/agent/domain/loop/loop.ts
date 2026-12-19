@@ -1,20 +1,16 @@
-import { InstructionRecord } from "@agent/domain/loop/instruction-record"
-import { UuidGenerator } from "@util/uuid-generator"
+import { Instruction } from "@agent/domain/loop/instruction"
 import { LoopCheckpoint } from "./loop-checkpoint"
-import { AgentRecord } from "../agent/record"
 
 export class Loop {
 	id: string
-	agent: AgentRecord
-	pendingInstruction: InstructionRecord | undefined
+	pendingInstruction: Instruction | undefined
 
-	private constructor(id: string, agent: AgentRecord, pendingInstruction: InstructionRecord | undefined) {
+	private constructor(id: string, pendingInstruction: Instruction | undefined) {
 		this.id = id
-		this.agent = agent
 		this.pendingInstruction = pendingInstruction
 	}
 
-	setBreakpoint(instruction: InstructionRecord): void {
+	setPendingInstruction(instruction: Instruction): void {
 		if (this.pendingInstruction) {
 			throw new Error("An instruction is already pending")
 		}
@@ -22,11 +18,11 @@ export class Loop {
 		this.pendingInstruction = instruction
 	}
 
-	getBreakpoint(): InstructionRecord | undefined {
+	getPendingInstruction(): Instruction | undefined {
 		return this.pendingInstruction
 	}
 
-	resolveBreakpoint(instruction: InstructionRecord): void {
+	resolvePendingInstruction(instruction: Instruction): void {
 		if (!this.pendingInstruction) {
 			throw new Error("No instruction to resolve")
 		}
@@ -42,26 +38,24 @@ export class Loop {
 		this.pendingInstruction = undefined
 	}
 
-	static create(agent: AgentRecord): Loop {
-		const id = UuidGenerator.generate()
-		return new Loop(id, agent, undefined)
-	}
-
-	setCheckpoint(checkpoint: LoopCheckpoint): void {
+	restore(checkpoint: LoopCheckpoint): void {
 		this.id = checkpoint.id
-		this.agent = checkpoint.agent
 		this.pendingInstruction = checkpoint.pendingInstruction
 	}
 
 	getCheckpoint(): LoopCheckpoint {
 		return {
 			id: this.id,
-			agent: this.agent,
 			pendingInstruction: this.pendingInstruction,
 		}
 	}
 
+	static create(): Loop {
+		const id = crypto.randomUUID()
+		return new Loop(id, undefined)
+	}
+
 	static rehydrate(checkpoint: LoopCheckpoint): Loop {
-		return new Loop(checkpoint.id, checkpoint.agent, checkpoint.pendingInstruction)
+		return new Loop(checkpoint.id, checkpoint.pendingInstruction)
 	}
 }

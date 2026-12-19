@@ -22,7 +22,7 @@ export class ReplayLoopUseCase {
 		const checkpoints = loopHistory.getCheckpoints()
 		for (const checkpoint of checkpoints) {
 			const loop = Loop.rehydrate(checkpoint)
-			const pendingInstruction = loop.getBreakpoint()
+			const pendingInstruction = loop.getPendingInstruction()
 			if (!pendingInstruction) {
 				throw new Error("Pending instruction not found")
 			}

@@ -1,11 +1,11 @@
-import { InstructionRecord } from "@agent/domain/loop/instruction-record"
+import { Instruction } from "@agent/domain/loop/instruction"
 import { LoopCheckpoint } from "@agent/domain/loop/loop-checkpoint"
 import { LoopHistoryRepository } from "@agent/domain/loop/loop-history-repository"
 import { LoopRepository } from "@agent/domain/loop/loop-repository"
 
 export type SetBreakpointInput = {
 	loopId: string
-	instruction: InstructionRecord
+	instruction: Instruction
 }
 
 export class SetBreakpointUseCase {
@@ -25,7 +25,7 @@ export class SetBreakpointUseCase {
 			throw new Error("Loop history not found")
 		}
 
-		loop.setBreakpoint(input.instruction)
+		loop.setPendingInstruction(input.instruction)
 
 		loopHistory.append(loop.getCheckpoint())
 		await this.loopRepository.save(loop)

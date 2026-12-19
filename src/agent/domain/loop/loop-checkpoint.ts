@@ -1,8 +1,6 @@
-import { InstructionRecord } from "@agent/domain/loop/instruction-record"
-import { AgentRecord } from "../agent/record"
+import { Instruction } from "@agent/domain/loop/instruction"
 
 export type LoopCheckpoint = {
 	id: string
-	agent: AgentRecord
-	pendingInstruction?: InstructionRecord
+	pendingInstruction?: Instruction
 }

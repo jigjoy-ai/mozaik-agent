@@ -33,7 +33,7 @@ export class RedoUseCase {
 			throw new Error("No pending instruction found")
 		}
 
-		loop.setBreakpoint(checkpoint.pendingInstruction)
+		loop.setPendingInstruction(checkpoint.pendingInstruction)
 
 		this.loopRepository.save(loop)
 

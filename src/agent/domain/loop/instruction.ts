@@ -3,16 +3,16 @@ import { ToolCallParams, ToolCallResult } from "../instruction/tool-call"
 
 export type InstructionType = "inference" | "tool_call"
 
-export type InferenceRecord = {
+export type Inference = {
 	readonly type: "inference"
 	readonly parameters: InferenceParams
 	result?: InferenceResult
 }
 
-export type ToolCallRecord = {
+export type ToolCall = {
 	readonly type: "tool_call"
 	readonly parameters: ToolCallParams
 	result?: ToolCallResult
 }
 
-export type InstructionRecord = InferenceRecord | ToolCallRecord
+export type Instruction = Inference | ToolCall

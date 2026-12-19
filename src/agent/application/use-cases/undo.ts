@@ -26,17 +26,9 @@ export class UndoUseCase {
 		if (!checkpoint) {
 			throw new Error("No checkpoint found")
 		}
-		const agent = await this.agentRepository.findById(checkpoint.agent.id)
-		if (!agent) {
-			throw new Error("Agent not found")
-		}
-		loop.setCheckpoint(checkpoint)
-		agent.restore(checkpoint.agent)
-		await Promise.all([
-			this.loopRepository.save(loop),
-			this.agentRepository.save(agent),
-			this.loopHistoryRepository.save(loop.id, loopHistory),
-		])
-		return loop.getCheckpoint()
+
+		loop.restore(checkpoint)
+		await Promise.all([this.loopRepository.save(loop), this.loopHistoryRepository.save(loop.id, loopHistory)])
+		return checkpoint
 	}
 }
