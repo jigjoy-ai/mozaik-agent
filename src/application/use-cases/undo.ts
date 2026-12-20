@@ -1,7 +1,7 @@
-import { LoopHistoryRepository } from "../../domain/loop/history-repository"
-import { LoopRepository } from "../../domain/loop/repository"
-import { LoopCheckpoint } from "../../domain/loop/checkpoint"
-import { AgentRepository } from "../../domain/agent/agent-repository"
+import { LoopHistoryRepository } from "@loop/history-repository"
+import { LoopRepository } from "@loop/repository"
+import { LoopCheckpoint } from "@loop/checkpoint"
+import { AgentRepository } from "@agent/agent-repository"
 
 export type UndoInput = {
 	loopId: string

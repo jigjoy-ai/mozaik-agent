@@ -1,7 +1,7 @@
-import { Instruction } from "../../domain/loop/instruction"
-import { LoopCheckpoint } from "../../domain/loop/checkpoint"
-import { LoopHistoryRepository } from "../../domain/loop/history-repository"
-import { LoopRepository } from "../../domain/loop/repository"
+import { Instruction } from "@loop/instruction"
+import { LoopCheckpoint } from "@loop/checkpoint"
+import { LoopHistoryRepository } from "@loop/history-repository"
+import { LoopRepository } from "@loop/repository"
 
 export type SetBreakpointInput = {
 	loopId: string

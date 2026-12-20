@@ -1,5 +1,5 @@
-import { LoopCheckpoint } from "../../domain/loop/checkpoint"
-import { LoopRepository } from "../../domain/loop/repository"
+import { LoopCheckpoint } from "@loop/checkpoint"
+import { LoopRepository } from "@loop/repository"
 
 export class GetLoopUseCase {
 	constructor(private readonly loopRepository: LoopRepository) {}

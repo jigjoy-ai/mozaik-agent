@@ -1,7 +1,7 @@
-import { Agent } from "../../domain/agent/agent"
-import { AgentRepository } from "../../domain/agent/agent-repository"
-import { AgentRecord } from "../../domain/agent/record"
-import { CreateAgentParams } from "../../types"
+import { Agent } from "@agent/agent"
+import { AgentRepository } from "@agent/agent-repository"
+import { AgentRecord } from "@agent/record"
+import { CreateAgentParams } from "@src/types"
 
 export class CreateAgentUseCase {
 	private readonly agentRepository: AgentRepository
@@ -9,7 +9,6 @@ export class CreateAgentUseCase {
 	constructor(agentRepository: AgentRepository) {
 		this.agentRepository = agentRepository
 	}
-
 	async execute(input: CreateAgentParams): Promise<AgentRecord> {
 		const agent = Agent.create({ name: input.name, instruction: input.instruction, tools: input.tools })
 		await this.agentRepository.save(agent)

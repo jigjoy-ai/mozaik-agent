@@ -1,7 +1,7 @@
-import { InstructionRegistry } from "../../domain/instruction/instruction-registry"
-import { Loop } from "../../domain/loop/loop"
-import { LoopHistory } from "../../domain/loop/history"
-import { LoopHistoryRepository } from "../../domain/loop/history-repository"
+import { InstructionRegistry } from "@domain/instruction/instruction-registry"
+import { Loop } from "@loop/loop"
+import { LoopHistory } from "@loop/history"
+import { LoopHistoryRepository } from "@loop/history-repository"
 
 export type ReplayLoopInput = {
 	loopId: string

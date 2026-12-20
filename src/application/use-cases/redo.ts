@@ -1,7 +1,7 @@
-import { Loop } from "../../domain/loop/loop"
-import { LoopCheckpoint } from "../../domain/loop/checkpoint"
-import { LoopHistoryRepository } from "../../domain/loop/history-repository"
-import { LoopRepository } from "../../domain/loop/repository"
+import { Loop } from "@loop/loop"
+import { LoopCheckpoint } from "@loop/checkpoint"
+import { LoopHistoryRepository } from "@loop/history-repository"
+import { LoopRepository } from "@loop/repository"
 
 export type RedoInput = {
 	loopId: string
