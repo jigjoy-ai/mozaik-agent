@@ -1,4 +1,4 @@
-import { Tool } from "./llm/tool"
+import { Tool } from "../llm/tool"
 
 export class ToolRegistry {
 	private tools: Map<string, Tool> = new Map()

@@ -3,7 +3,7 @@ import {
 	AnthropicMessagesMapper,
 	DEFAULT_MAX_OUTPUT_TOKENS,
 } from "../../src/infrastructure/providers/anthropic/anthropic-messages-mapper"
-import type { InferenceParams } from "../../src/domain/instruction/inference"
+import type { InferenceParams } from "../../src/domain/loop/instruction/inference"
 
 const mapper = new AnthropicMessagesMapper()
 

@@ -1,5 +1,5 @@
 import type { ContextItem } from "../../../src/domain/llm/context"
-import type { InferenceParams } from "../../../src/domain/instruction/inference"
+import type { InferenceParams } from "../../../src/domain/loop/instruction/inference"
 import type { ToolDefinition } from "../../../src/domain/llm/tool"
 
 // One conversation with a system message, a tool call and its result, shared by the mapper tests.

@@ -1,6 +1,6 @@
-import type { InferenceParams, InferenceResult } from "../../../domain/instruction/inference"
-import type { ModelOutputItem, ReasoningItem, ToolCallItem, ToolCallResultItem } from "../../../domain/llm/context"
-import { InputTokenDetails, OutputTokenDetails, TokenUsage } from "../../../domain/llm/token-usage"
+import type { InferenceParams, InferenceResult } from "@llm/inference"
+import type { ModelOutputItem, ReasoningItem, ToolCallItem, ToolCallResultItem } from "@llm/context"
+import { InputTokenDetails, OutputTokenDetails, TokenUsage } from "@llm/token-usage"
 import type OpenAI from "openai"
 
 export class OpenAIResponsesMapper {

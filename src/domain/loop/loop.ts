@@ -1,5 +1,5 @@
-import { Instruction } from "./instruction"
 import { LoopCheckpoint } from "./checkpoint"
+import { Instruction } from "./instruction/instruction"
 
 export class Loop {
 	id: string

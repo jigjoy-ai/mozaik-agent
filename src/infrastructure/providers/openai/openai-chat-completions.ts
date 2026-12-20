@@ -1,8 +1,8 @@
-import { InferenceParams, InferenceResult } from "../../../domain/instruction/inference"
-import { SemanticEvent } from "@domain/llm/semantic-event"
+import { InferenceParams, InferenceResult } from "@llm/inference"
+import { SemanticEvent } from "@llm/semantic-event"
 import { OpenAIChatCompletionsMapper } from "./openai-chat-completions-mapper"
 import OpenAI from "openai"
-import { Endpoint } from "../../../domain/llm/endpoint"
+import { Endpoint } from "@llm/endpoint"
 
 /**
  * Optional connection config. When omitted, the `openai` SDK reads

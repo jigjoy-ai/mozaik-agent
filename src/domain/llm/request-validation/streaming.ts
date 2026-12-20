@@ -1,6 +1,6 @@
 import type { ModelSpecification } from "@llm/generative-model"
 import type { RequestValidationRule } from "@llm/request-validation/rule"
-import type { InferenceParams } from "@domain/instruction/inference"
+import type { InferenceParams } from "@src/domain/loop/instruction/inference"
 
 export class StreamingValidation implements RequestValidationRule {
 	readonly name = "streaming"

@@ -1,11 +1,9 @@
-import { ToolCallParams } from "../../domain/instruction/tool-call"
-import { ToolCallInstruction, ToolCallResult } from "../../domain/instruction/tool-call"
-import { ToolRegistry } from "../../domain/tool-registry"
-import { Tool } from "../../domain/llm/tool"
+import { ToolCallParams } from "@llm/tool"
+import { ToolCallProcessor, ToolCallResult } from "@llm/tool"
+import { ToolRegistry } from "@loop/tool-registry"
+import { Tool } from "@llm/tool"
 
-export class ToolCall implements ToolCallInstruction {
-	type = "tool_call"
-
+export class DefaultToolCallProcessor implements ToolCallProcessor {
 	constructor(private readonly toolRegistry: ToolRegistry) {}
 
 	async run(input: ToolCallParams): Promise<ToolCallResult> {

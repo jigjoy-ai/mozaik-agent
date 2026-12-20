@@ -1,9 +1,9 @@
-import { SemanticEvent } from "@domain/llm/semantic-event"
-import type { InferenceParams } from "../../../domain/instruction/inference"
-import type { InferenceResult } from "../../../domain/instruction/inference"
+import { SemanticEvent } from "@llm/semantic-event"
+import type { InferenceParams } from "@llm/inference"
+import type { InferenceResult } from "@llm/inference"
 import { AnthropicMessagesMapper } from "./anthropic-messages-mapper"
 import Anthropic from "@anthropic-ai/sdk"
-import { Endpoint } from "../../../domain/llm/endpoint"
+import { Endpoint } from "@llm/endpoint"
 
 export interface AnthropicConnectionConfig {
 	baseURL?: string

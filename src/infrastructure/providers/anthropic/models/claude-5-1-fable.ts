@@ -1,4 +1,4 @@
-import type { ModelSpecification } from "../../../../domain/llm/generative-model"
+import type { ModelSpecification } from "@llm/generative-model"
 
 export const claudeFable51Specification: ModelSpecification = {
 	name: "claude-fable-5-1",

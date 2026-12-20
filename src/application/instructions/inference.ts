@@ -1,12 +1,9 @@
-import { InferenceParams, InferenceResult } from "../../domain/instruction/inference"
-import { GenerativeModel } from "../../domain/llm/generative-model"
-import { InferenceInstructionValidator } from "../../domain/llm/request-validation/inference-request-validator"
-import { InferenceInstruction } from "../../domain/instruction/inference"
+import { InferenceParams, InferenceResult, InferenceProcessor } from "@llm/inference"
+import { GenerativeModel } from "@llm/generative-model"
+import { InferenceInstructionValidator } from "@llm/request-validation/inference-request-validator"
 import { SemanticEvent } from "@domain/llm/semantic-event"
 
-export class Inference implements InferenceInstruction {
-	type = "inference"
-
+export class DefaultInferenceProcessor implements InferenceProcessor {
 	constructor(
 		private readonly supportedModels: GenerativeModel[],
 		private readonly requestValidator: InferenceInstructionValidator,

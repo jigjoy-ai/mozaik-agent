@@ -1,4 +1,4 @@
-import type { InferenceParams, InferenceResult } from "../../../domain/instruction/inference"
+import type { InferenceParams, InferenceResult } from "../../../domain/loop/instruction/inference"
 import { InputTokenDetails, OutputTokenDetails, TokenUsage } from "../../../domain/llm/token-usage"
 import type { ModelOutputItem, ToolCallItem, ToolCallResultItem } from "../../../domain/llm/context"
 

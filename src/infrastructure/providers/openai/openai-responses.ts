@@ -1,9 +1,9 @@
-import { SemanticEvent } from "@domain/llm/semantic-event"
-import { InferenceParams } from "../../../domain/instruction/inference"
-import { InferenceResult } from "../../../domain/instruction/inference"
+import { SemanticEvent } from "@llm/semantic-event"
+import { InferenceParams } from "@llm/inference"
+import { InferenceResult } from "@llm/inference"
 import { OpenAIResponsesMapper } from "./openai-responses-mapper"
 import OpenAI from "openai"
-import { Endpoint } from "../../../domain/llm/endpoint"
+import { Endpoint } from "@llm/endpoint"
 
 /**
  * Optional connection config. When omitted, the `openai` SDK reads

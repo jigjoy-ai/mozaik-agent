@@ -1,6 +1,6 @@
 import { SemanticEvent } from "@domain/llm/semantic-event"
 import { GoogleGenAI } from "@google/genai"
-import type { InferenceParams, InferenceResult } from "../../../domain/instruction/inference"
+import type { InferenceParams, InferenceResult } from "../../../domain/loop/instruction/inference"
 import { GeminiGenerateContentMapper } from "./gemini-generate-content-mapper"
 import { Endpoint } from "../../../domain/llm/endpoint"
 

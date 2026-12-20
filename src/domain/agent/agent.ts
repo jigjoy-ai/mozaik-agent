@@ -1,7 +1,7 @@
 import { AgentRecord } from "./record"
 import type { ToolDefinition } from "@llm/tool"
 import { Context } from "@llm/context"
-import { InstructionResult } from "../instruction/instruction"
+import { InstructionResult } from "../loop/instruction/instruction"
 
 export class Agent {
 	private id: string

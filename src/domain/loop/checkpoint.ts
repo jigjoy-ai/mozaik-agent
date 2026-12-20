@@ -1,4 +1,4 @@
-import { Instruction } from "./instruction"
+import { Instruction } from "@loop/instruction/instruction"
 
 export type LoopCheckpoint = {
 	id: string

@@ -1,6 +1,6 @@
-import type { InferenceParams, InferenceResult } from "../../../domain/instruction/inference"
-import type { ModelOutputItem, ReasoningItem, ToolCallItem, ToolCallResultItem } from "../../../domain/llm/context"
-import { InputTokenDetails, OutputTokenDetails, TokenUsage } from "../../../domain/llm/token-usage"
+import type { InferenceParams, InferenceResult } from "@llm/inference"
+import type { ModelOutputItem, ReasoningItem, ToolCallItem, ToolCallResultItem } from "@llm/context"
+import { InputTokenDetails, OutputTokenDetails, TokenUsage } from "@llm/token-usage"
 import type Anthropic from "@anthropic-ai/sdk"
 
 // Anthropic rejects a request without max_tokens, so a request that sets no limit gets this one.
