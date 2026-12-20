@@ -1,7 +1,7 @@
-import { AgentModule, AgentModuleConfig } from "@src/types"
-import { createAgentDependencies } from "@src/agent-dependencies"
-import { createAgentUseCases } from "@src/agent-use-cases"
-import { registerAgentCommands } from "@src/agent-commands"
+import { AgentModule, AgentModuleConfig } from "./types"
+import { createAgentDependencies } from "./agent-dependencies"
+import { createAgentUseCases } from "./agent-use-cases"
+import { registerAgentCommands } from "./agent-commands"
 
 let module: AgentModule | undefined
 

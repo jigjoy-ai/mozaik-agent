@@ -23,6 +23,11 @@ export type ToolCallResult = {
 	items: ContextItem[]
 }
 
+export type ToolCallSnapshot = {
+	parameters: ToolCallParams
+	result?: ToolCallResult
+}
+
 export interface ToolCallProcessor extends Processor {
 	run(input: ToolCallParams): Promise<ToolCallResult>
 }

@@ -1,24 +1,24 @@
-import { Instruction } from "@loop/instruction/instruction"
-import { LoopCheckpoint } from "@loop/checkpoint"
+import { InstructionSnapshot } from "@loop/instruction/instruction"
+import { LoopSnapshot } from "@loop/snapshot"
 import { LoopRepository } from "@loop/repository"
 
 export type SetBreakpointInput = {
 	loopId: string
-	instruction: Instruction
+	instruction: InstructionSnapshot
 }
 
 export class SetBreakpointUseCase {
 	constructor(private readonly loopRepository: LoopRepository) {}
 
-	async execute(input: SetBreakpointInput): Promise<LoopCheckpoint> {
+	async execute(input: SetBreakpointInput): Promise<LoopSnapshot> {
 		const loop = await this.loopRepository.findById(input.loopId)
 		if (!loop) {
 			throw new Error("Loop not found")
 		}
 
-		loop.setPendingInstruction(input.instruction)
+		loop.startWorking(input.instruction)
 
 		await this.loopRepository.save(loop)
-		return loop.getCheckpoint()
+		return loop.getSnapshot()
 	}
 }

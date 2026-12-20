@@ -1,8 +1,10 @@
 import { Loop } from "@loop/loop"
 import { LoopRepository } from "@loop/repository"
 import { ProcessorRegistry } from "@src/domain/loop/instruction/processor"
-import { InstructionResult } from "@loop/instruction/instruction"
-import { LoopCheckpoint } from "@loop/checkpoint"
+import { LoopSnapshot } from "@loop/snapshot"
+import { InstructionResult, InstructionSnapshot } from "@loop/instruction/instruction"
+import { InferenceResult } from "@llm/inference"
+import { ToolCallResult } from "@llm/tool"
 
 export type AdvanceLoopInput = {
 	loopId: string
@@ -14,36 +16,41 @@ export class AdvanceLoopUseCase {
 		private readonly processorRegistry: ProcessorRegistry,
 	) {}
 
-	async execute(input: AdvanceLoopInput): Promise<LoopCheckpoint> {
+	async execute(input: AdvanceLoopInput): Promise<LoopSnapshot> {
 		const loop: Loop | undefined = await this.loopRepository.findById(input.loopId)
 		if (!loop) {
 			throw new Error("Loop not found")
 		}
 
-		// const agent: Agent | undefined = await this.agentRepository.findById(loop.agent.id)
-		// if (!agent) {
-		// 	throw new Error("Agent not found")
-		// }
-
-		const pendingInstruction = loop.getPendingInstruction()
-		if (!pendingInstruction) {
-			throw new Error("No pending instruction found")
+		const inProgress = loop.inProgress
+		if (!inProgress) {
+			throw new Error("No instruction in progress")
 		}
 
-		const processor = this.processorRegistry.get(pendingInstruction.type)
+		const processor = this.processorRegistry.get(inProgress.type)
 		if (!processor) {
 			throw new Error("Processor not found")
 		}
 
-		const result: InstructionResult = await processor.run(pendingInstruction.parameters)
+		const result: InstructionResult = await processor.run(inProgress.parameters)
 
-		//agent.updateContext(result)
-		pendingInstruction.result = result
+		const snapshot: InstructionSnapshot =
+			inProgress.type === "inference"
+				? {
+						type: inProgress.type,
+						parameters: inProgress.parameters,
+						result: result as InferenceResult,
+					}
+				: {
+						type: "tool_call",
+						parameters: inProgress.parameters,
+						result: result as ToolCallResult,
+					}
 
-		loop.resolvePendingInstruction(pendingInstruction)
+		loop.finsh(snapshot)
 
 		await this.loopRepository.save(loop)
 
-		return loop.getCheckpoint()
+		return loop.getSnapshot()
 	}
 }

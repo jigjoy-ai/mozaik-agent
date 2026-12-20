@@ -7,9 +7,7 @@ export class ManualMode implements GearboxMode {
 	decide(loop: Loop, input: SteeringInput): LoopDirective {
 		switch (input.type) {
 			case "advance":
-				return loop.pendingInstruction
-					? { type: "execute", instruction: loop.pendingInstruction }
-					: { type: "wait" }
+				return loop.inProgress ? { type: "execute", instruction: loop.inProgress } : { type: "wait" }
 
 			case "stop":
 				return { type: "stop" }

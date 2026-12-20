@@ -1,13 +1,13 @@
-import { InferenceInstructionValidator } from "./domain/llm/request-validation/inference-request-validator"
+import { InferenceInstructionValidator } from "@llm/request-validation/inference-request-validator"
 import { ProcessorRegistry } from "@infrastructure/registries/processor-registry"
-import { ToolRegistry } from "./domain/loop/tool-registry"
-import { RuntimeMemoryFactory } from "./infrastructure/memory/runtime-memory-factory"
-import { supportedModels } from "./infrastructure/providers/supported-models"
-import { InMemoryAgentRepository } from "./infrastructure/repositories/in-memory-agent-repository"
-import { InMemoryLoopRepository } from "./infrastructure/repositories/in-memory-loop-repository"
+import { ToolRegistry } from "@loop/tool-registry"
+import { RuntimeMemoryFactory } from "@infrastructure/memory/runtime-memory-factory"
+import { supportedModels } from "@infrastructure/providers/supported-models"
+import { InMemoryAgentRepository } from "@infrastructure/repositories/in-memory-agent-repository"
+import { InMemoryLoopRepository } from "@infrastructure/repositories/in-memory-loop-repository"
 import { AgentModuleConfig } from "./types"
-import { DefaultInferenceProcessor } from "./application/instructions/inference"
-import { DefaultToolCallProcessor } from "./application/instructions/tool-call"
+import { DefaultInferenceProcessor } from "@application/instructions/inference"
+import { DefaultToolCallProcessor } from "@application/instructions/tool-call"
 
 export function createAgentDependencies(config: AgentModuleConfig = {}) {
 	const agentRepository = config.agentRepository ?? new InMemoryAgentRepository()

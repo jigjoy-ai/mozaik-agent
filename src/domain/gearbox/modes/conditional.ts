@@ -12,7 +12,7 @@ export class ConditionalMode implements GearboxMode {
 			case "advance":
 			case "resume":
 			case "instruction_completed":
-				if (!loop.pendingInstruction) {
+				if (!loop.getWorking()) {
 					return { type: "wait" }
 				}
 
@@ -22,7 +22,7 @@ export class ConditionalMode implements GearboxMode {
 
 				return {
 					type: "execute",
-					instruction: loop.pendingInstruction,
+					instruction: loop.inProgress,
 				}
 
 			case "stop":

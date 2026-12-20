@@ -6,16 +6,20 @@ export type InstructionResult = InferenceResult | ToolCallResult
 
 export type InstructionType = "inference" | "tool_call"
 
-export type Inference = {
-	readonly type: "inference"
+export type InferenceSnapshot = {
+	type: "inference"
 	readonly parameters: InferenceParams
-	result?: InferenceResult
+	readonly result?: InferenceResult
 }
 
-export type ToolCall = {
-	readonly type: "tool_call"
+export type ToolCallSnapshot = {
+	type: "tool_call"
 	readonly parameters: ToolCallParams
-	result?: ToolCallResult
+	readonly result?: ToolCallResult
 }
 
-export type Instruction = ToolCall | Inference
+export type InstructionSnapshot = InferenceSnapshot | ToolCallSnapshot
+
+export abstract class Instruction<Params = unknown, Result = unknown> {
+	abstract run(params: Params): Promise<Result>
+}

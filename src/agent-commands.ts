@@ -1,9 +1,9 @@
 import { Command, CommandContract } from "@jigjoy/mozaik-rule-engine"
-import { AdvanceLoopInput } from "./application/use-cases/advance-loop"
+import { AdvanceLoopInput } from "@application/use-cases/advance-loop"
 import { AgentUseCases } from "./agent-use-cases"
 import { CreateAgentParams } from "./types"
-import { CreateLoopInput } from "./application/use-cases/create-loop"
-import { SetBreakpointInput } from "./application/use-cases/set-breakpoint"
+import { CreateLoopInput } from "@application/use-cases/create-loop"
+import { SetBreakpointInput } from "@application/use-cases/set-breakpoint"
 
 const registerAgentCommands = (useCases: AgentUseCases) => {
 	@Command({ name: "create-agent" })

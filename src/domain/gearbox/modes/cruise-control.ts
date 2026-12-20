@@ -9,9 +9,7 @@ export class CruiseControlMode implements GearboxMode {
 			case "advance":
 			case "resume":
 			case "instruction_completed":
-				return loop.pendingInstruction
-					? { type: "execute", instruction: loop.pendingInstruction }
-					: { type: "wait" }
+				return loop.inProgress ? { type: "execute", instruction: loop.inProgress } : { type: "wait" }
 
 			case "stop":
 				return { type: "stop" }

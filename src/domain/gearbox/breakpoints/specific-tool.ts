@@ -7,7 +7,7 @@ export class SpecificToolBreakpoint extends Breakpoint {
 	}
 
 	isSatisfiedBy(loop: Loop): boolean {
-		const instruction = loop.pendingInstruction
+		const instruction = loop.inProgress
 
 		return instruction?.type === "tool_call" && instruction.parameters.toolName === this.toolName
 	}

@@ -1,17 +1,20 @@
 import { ToolCallParams } from "@llm/tool"
-import { ToolCallProcessor, ToolCallResult } from "@llm/tool"
+import { ToolCallResult } from "@llm/tool"
 import { ToolRegistry } from "@loop/tool-registry"
 import { Tool } from "@llm/tool"
+import { Instruction } from "@loop/instruction/instruction"
 
-export class DefaultToolCallProcessor implements ToolCallProcessor {
-	constructor(private readonly toolRegistry: ToolRegistry) {}
+export class DefaultToolCallProcessor extends Instruction<ToolCallParams, ToolCallResult> {
+	constructor(private readonly toolRegistry: ToolRegistry) {
+		super()
+	}
 
-	async run(input: ToolCallParams): Promise<ToolCallResult> {
-		const tool = this.toolRegistry.getTool(input.toolName)
+	async run(params: ToolCallParams): Promise<ToolCallResult> {
+		const tool = this.toolRegistry.getTool(params.toolName)
 		if (!tool) {
-			throw new Error(`Tool not found: ${input.toolName}`)
+			throw new Error(`Tool not found: ${params.toolName}`)
 		}
-		const output = await this.call(input, tool)
+		const output = await this.call(params, tool)
 
 		return output
 	}

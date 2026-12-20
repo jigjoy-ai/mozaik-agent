@@ -12,13 +12,13 @@
 		"moduleResolution": "bundler",
 		"types": ["node"],
 		"paths": {
-			"@src/*": ["./src/*"],
 			"@application/*": ["./src/application/*"],
 			"@infrastructure/*": ["./src/infrastructure/*"],
 			"@loop/*": ["./src/domain/loop/*"],
 			"@llm/*": ["./src/domain/llm/*"],
 			"@gearbox/*": ["./src/domain/gearbox/*"],
-			"@agent/*": ["./src/domain/agent/*"]
+			"@agent/*": ["./src/domain/agent/*"],
+			"@src/*": ["./src/*"]
 		},
 		"esModuleInterop": true,
 		"skipLibCheck": true,

@@ -3,7 +3,7 @@ import { CreateAgentUseCase } from "@application/use-cases/create-agent"
 import { CreateLoopUseCase } from "@application/use-cases/create-loop"
 import { GetLoopUseCase } from "@application/use-cases/get-loop"
 import { SetBreakpointUseCase } from "@application/use-cases/set-breakpoint"
-import type { AgentDependencies } from "@src/agent-dependencies"
+import type { AgentDependencies } from "./agent-dependencies"
 
 export function createAgentUseCases(deps: AgentDependencies) {
 	return {

@@ -1,57 +1,50 @@
-import { LoopCheckpoint } from "./checkpoint"
-import { Instruction } from "./instruction/instruction"
+import { LoopSnapshot } from "@loop/snapshot"
+import { InstructionSnapshot } from "@loop/instruction/instruction"
 
 export class Loop {
 	id: string
-	pendingInstruction: Instruction | undefined
-	history: Instruction[]
+	inProgress?: InstructionSnapshot
+	done: InstructionSnapshot[]
 
-	private constructor(id: string, pendingInstruction: Instruction | undefined, history: Instruction[]) {
+	private constructor(id: string, instruction: InstructionSnapshot | undefined, done: InstructionSnapshot[]) {
 		this.id = id
-		this.pendingInstruction = pendingInstruction
-		this.history = history
+		this.inProgress = instruction
+		this.done = done
 	}
 
-	setPendingInstruction(instruction: Instruction): void {
-		if (this.pendingInstruction) {
+	startWorking(instruction: InstructionSnapshot): void {
+		if (this.inProgress) {
 			throw new Error("An instruction is already pending")
 		}
 
-		this.pendingInstruction = instruction
+		this.inProgress = instruction
 	}
 
-	getPendingInstruction(): Instruction | undefined {
-		return this.pendingInstruction
-	}
-
-	resolvePendingInstruction(instruction: Instruction): void {
-		if (!this.pendingInstruction) {
-			throw new Error("No instruction to resolve")
+	finsh(snapshot: InstructionSnapshot): void {
+		if (!this.inProgress) {
+			throw new Error("No instruction in progress")
 		}
 
-		if (this.pendingInstruction.type !== instruction.type) {
-			throw new Error("Instruction type mismatch")
-		}
-
-		if (!instruction.result) {
+		if (!snapshot.result) {
 			throw new Error("Instruction result is required")
 		}
 
-		this.history.push(instruction)
+		this.done.push(snapshot)
 
-		this.pendingInstruction = undefined
+		this.inProgress = undefined
 	}
 
-	restore(checkpoint: LoopCheckpoint): void {
-		this.id = checkpoint.id
-		this.pendingInstruction = checkpoint.pendingInstruction
+	restore(snapshot: LoopSnapshot): void {
+		this.id = snapshot.id
+		this.inProgress = snapshot.inProgress
+		this.done = snapshot.done
 	}
 
-	getCheckpoint(): LoopCheckpoint {
+	getSnapshot(): LoopSnapshot {
 		return {
 			id: this.id,
-			pendingInstruction: this.pendingInstruction,
-			history: this.history,
+			inProgress: this.inProgress,
+			done: this.done,
 		}
 	}
 
@@ -60,7 +53,7 @@ export class Loop {
 		return new Loop(id, undefined, [])
 	}
 
-	static rehydrate(checkpoint: LoopCheckpoint): Loop {
-		return new Loop(checkpoint.id, checkpoint.pendingInstruction, checkpoint.history)
+	static rehydrate(snapshot: LoopSnapshot): Loop {
+		return new Loop(snapshot.id, snapshot.inProgress, snapshot.done)
 	}
 }
