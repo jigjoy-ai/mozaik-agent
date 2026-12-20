@@ -11,15 +11,11 @@ A harness you can understand, control, and extend.
 
 ## Anemic and supple
 
-Most agent harnesses are **anemic**. The loop is a bare `while` around model and tool calls, with no model of its own: nothing holds the instruction in progress, nothing records what is done, and behavior lives in prompts. The important concepts exist only implicitly in code, so there is nothing to see, steer or extend.
+The domain model of today's AI SDKs is **anemic**. It covers the basics: you give the agent a prompt, and it runs the loop on its own until it is done. That is enough for a chatbot or a single task.
 
-A **supple** harness models those concepts explicitly. The loop, its instructions and the rules around them are real objects, so you can read them, steer them and replace them:
+But agents working with people and with each other are a complex domain, and a complex domain needs a richer design. An agent waits for approval, hands its work to another agent, follows rules, resumes after a restart. Each of those needs the loop. Yet the loop, the most important concept in an agent, is rarely modeled at all. It is a `while` hidden inside the SDK, so you can't see it, steer it or extend it.
 
-| Anemic harness                                  | Supple harness                                                        |
-| ----------------------------------------------- | --------------------------------------------------------------------- |
-| The loop is a bare `while` hidden in the code.  | The loop is modeled explicitly: what is in progress and what is done. |
-| Behavior is tuned through prompts.              | Behavior is decided by rules you can read and test.                   |
-| The model provider is wired into the loop.      | Every model sits behind one gateway you can swap.                     |
+A **supple** harness models the domain explicitly. The loop, its instructions and the rules that govern them are real concepts in the code, so you can understand them, control them and extend them.
 
 Both words come from domain-driven design: an anemic model holds data without behavior, and a supple design is one that is easy to understand and change.
 
