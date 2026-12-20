@@ -17,7 +17,7 @@ export type { Instruction, Inference, ToolCall } from "./domain/loop/instruction
 export type { LoopCheckpoint } from "./domain/loop/checkpoint"
 export type { LoopRepository } from "./domain/loop/repository"
 
-export { SemanticEvent } from "@domain/llm/semantic-event"
+export { SemanticEvent } from "@llm/semantic-event"
 export { supportedModels } from "./infrastructure/providers/supported-models"
 export { AnthropicMessages } from "./infrastructure/providers/anthropic/anthropic-messages"
 export { OpenAIResponses } from "./infrastructure/providers/openai/openai-responses"

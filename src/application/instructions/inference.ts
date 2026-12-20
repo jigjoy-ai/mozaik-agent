@@ -1,7 +1,7 @@
 import { InferenceParams, InferenceResult, InferenceProcessor } from "@llm/inference"
 import { GenerativeModel } from "@llm/generative-model"
 import { InferenceInstructionValidator } from "@llm/request-validation/inference-request-validator"
-import { SemanticEvent } from "@domain/llm/semantic-event"
+import { SemanticEvent } from "@llm/semantic-event"
 
 export class DefaultInferenceProcessor implements InferenceProcessor {
 	constructor(
