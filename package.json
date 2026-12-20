@@ -1,7 +1,7 @@
 {
 	"name": "@jigjoy/mozaik-agent",
 	"version": "0.0.2",
-	"description": "An agent harness that brings debugger-like execution control to AI agents.",
+	"description": "A supple agent harness: one you can understand, control, and extend.",
 	"main": "dist/index.js",
 	"module": "dist/index.mjs",
 	"types": "dist/index.d.ts",
