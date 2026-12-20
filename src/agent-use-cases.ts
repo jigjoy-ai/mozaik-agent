@@ -9,7 +9,7 @@ export function createAgentUseCases(deps: AgentDependencies) {
 	return {
 		createAgent: new CreateAgentUseCase(deps.agentRepository),
 		createLoop: new CreateLoopUseCase(deps.agentRepository, deps.loopRepository),
-		advanceLoop: new AdvanceLoopUseCase(deps.loopRepository, deps.processorRegistry),
+		advanceLoop: new AdvanceLoopUseCase(deps.loopRepository, deps.instructionRegistry),
 		setBreakpoint: new SetBreakpointUseCase(deps.loopRepository),
 		getLoop: new GetLoopUseCase(deps.loopRepository),
 	}

@@ -1,5 +1,5 @@
 import { LoopSnapshot } from "@loop/snapshot"
-import { InstructionSnapshot } from "@loop/instruction/instruction"
+import { InstructionSnapshot } from "@loop/instruction"
 
 export class Loop {
 	id: string
@@ -20,7 +20,7 @@ export class Loop {
 		this.inProgress = instruction
 	}
 
-	finsh(snapshot: InstructionSnapshot): void {
+	finish(snapshot: InstructionSnapshot): void {
 		if (!this.inProgress) {
 			throw new Error("No instruction in progress")
 		}

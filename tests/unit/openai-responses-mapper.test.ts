@@ -69,7 +69,7 @@ describe("OpenAIResponsesMapper.toResponse", () => {
 				summary: [{ type: "summary_text", text: "Thinking." }],
 			},
 			{ type: "model_message", text: "Checking." },
-			{ type: "tool_call", requestId: "call-2", toolName: "clock", toolArguments: '{"zone":"UTC"}' },
+			{ type: "tool_call", requestId: "call-2", name: "clock", args: '{"zone":"UTC"}' },
 		])
 	})
 

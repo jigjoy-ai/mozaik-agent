@@ -152,13 +152,13 @@ await setBreakpoint({
 	loopId: loop.id,
 	instruction: {
 		type: "tool_call",
-		parameters: { toolName: "shell", toolArguments: JSON.stringify({ command: "npm install" }) },
+		parameters: { name: "shell", args: JSON.stringify({ command: "npm install" }) },
 	},
 })
 
 // Paused here. Inspect the pending instruction and decide.
 const { pendingInstruction } = await getLoop(loop.id)
-console.log(pendingInstruction) // { type: "tool_call", parameters: { toolName: "shell", ... } }
+console.log(pendingInstruction) // { type: "tool_call", parameters: { name: "shell", ... } }
 
 if (await askDeveloper(pendingInstruction)) {
 	await advanceLoop({ loopId: loop.id }) // runs the registered `shell` tool and records its output

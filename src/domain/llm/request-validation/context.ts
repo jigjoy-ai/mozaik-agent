@@ -1,4 +1,4 @@
-import type { InferenceParams } from "@src/domain/loop/instruction/inference"
+import type { InferenceParams } from "@llm/inference"
 import type { RequestValidationRule } from "@llm/request-validation/rule"
 import type { ModelSpecification } from "@llm/generative-model"
 import type { ContextItem } from "@llm/context"

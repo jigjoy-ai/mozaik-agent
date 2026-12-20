@@ -3,7 +3,7 @@ import { GenerativeModel } from "@llm/generative-model"
 import { AgentRepository } from "@agent/agent-repository"
 import { LoopRepository } from "@loop/repository"
 import { Tool, ToolDefinition } from "@llm/tool"
-import { ProcessorRegistry } from "@loop/instruction/processor"
+import { InstructionRegistry } from "@loop/instruction"
 import { AdvanceLoopInput } from "@application/use-cases/advance-loop"
 import { SetBreakpointInput } from "@application/use-cases/set-breakpoint"
 import { CreateLoopInput } from "@application/use-cases/create-loop"
@@ -12,7 +12,7 @@ import { AgentRecord } from "@agent/record"
 
 type InferenceRunnerConfig = {
 	supportedModels?: GenerativeModel[]
-	processorRegistry?: ProcessorRegistry
+	instructionRegistry?: InstructionRegistry
 }
 
 type AgentModuleConfig = {

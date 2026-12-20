@@ -1,6 +1,6 @@
 import type { RequestValidationRule } from "@llm/request-validation/rule"
 import type { ModelSpecification } from "@llm/generative-model"
-import { InferenceParams } from "@src/domain/loop/instruction/inference"
+import { InferenceParams } from "@llm/inference"
 
 export class ReasoningEffortValidation implements RequestValidationRule {
 	readonly name = "reasoning-effort"

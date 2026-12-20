@@ -62,7 +62,7 @@ describe("AnthropicMessagesMapper.toResponse", () => {
 				summary: [],
 			},
 			{ type: "model_message", text: "Checking the clock." },
-			{ type: "tool_call", requestId: "call-2", toolName: "clock", toolArguments: '{"zone":"UTC"}' },
+			{ type: "tool_call", requestId: "call-2", name: "clock", args: '{"zone":"UTC"}' },
 		])
 	})
 

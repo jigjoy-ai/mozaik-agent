@@ -1,6 +1,6 @@
-import type { InferenceParams, InferenceResult } from "../../../domain/loop/instruction/inference"
-import { InputTokenDetails, OutputTokenDetails, TokenUsage } from "../../../domain/llm/token-usage"
-import type { ModelOutputItem, ToolCallItem, ToolCallResultItem } from "../../../domain/llm/context"
+import type { InferenceParams, InferenceResult } from "@llm/inference"
+import { InputTokenDetails, OutputTokenDetails, TokenUsage } from "@llm/token-usage"
+import type { ModelOutputItem, ToolCallItem, ToolCallResultItem } from "@llm/context"
 
 export class GeminiGenerateContentMapper {
 	toRequest(params: InferenceParams) {
@@ -72,15 +72,15 @@ export class GeminiGenerateContentMapper {
 
 			if (item.type === "tool_call") {
 				const toolCallRequest = item as ToolCallItem
-				callNames.set(toolCallRequest.requestId, toolCallRequest.toolName)
+				callNames.set(toolCallRequest.requestId, toolCallRequest.name)
 				let args: any
 				try {
-					args = JSON.parse(toolCallRequest.toolArguments)
+					args = JSON.parse(toolCallRequest.args)
 				} catch {
 					args = {}
 				}
 				this.addPart(contents, "model", {
-					functionCall: { id: toolCallRequest.requestId, name: toolCallRequest.toolName, args },
+					functionCall: { id: toolCallRequest.requestId, name: toolCallRequest.name, args },
 				})
 				continue
 			}
@@ -161,8 +161,8 @@ export class GeminiGenerateContentMapper {
 				items.push({
 					type: "tool_call",
 					requestId: part.functionCall.id ?? "",
-					toolName: part.functionCall.name,
-					toolArguments: JSON.stringify(part.functionCall.args ?? {}),
+					name: part.functionCall.name,
+					args: JSON.stringify(part.functionCall.args ?? {}),
 				})
 			}
 		}

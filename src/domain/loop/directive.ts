@@ -1,3 +1,3 @@
-import { InstructionSnapshot } from "@loop/instruction/instruction"
+import { InstructionSnapshot } from "@loop/instruction"
 
 export type LoopDirective = { type: "execute"; instruction: InstructionSnapshot } | { type: "wait" } | { type: "stop" }

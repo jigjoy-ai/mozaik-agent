@@ -73,8 +73,8 @@ export class OpenAIResponsesMapper {
 				input.push({
 					type: "function_call",
 					call_id: toolCallRequest.requestId,
-					name: toolCallRequest.toolName,
-					arguments: toolCallRequest.toolArguments,
+					name: toolCallRequest.name,
+					arguments: toolCallRequest.args,
 				})
 				continue
 			}
@@ -136,8 +136,8 @@ export class OpenAIResponsesMapper {
 				const toolCallRequest: ToolCallItem = {
 					type: "tool_call",
 					requestId: item.call_id,
-					toolName: item.name,
-					toolArguments: item.arguments,
+					name: item.name,
+					args: item.arguments,
 				}
 				items.push(toolCallRequest)
 				continue

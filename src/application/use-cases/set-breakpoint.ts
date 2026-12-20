@@ -1,4 +1,4 @@
-import { InstructionSnapshot } from "@loop/instruction/instruction"
+import { InstructionSnapshot } from "@loop/instruction"
 import { LoopSnapshot } from "@loop/snapshot"
 import { LoopRepository } from "@loop/repository"
 

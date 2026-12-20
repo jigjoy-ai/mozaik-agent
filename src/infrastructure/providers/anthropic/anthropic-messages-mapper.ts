@@ -101,14 +101,14 @@ export class AnthropicMessagesMapper {
 				const toolCallRequest = item as ToolCallItem
 				let input: any
 				try {
-					input = JSON.parse(toolCallRequest.toolArguments)
+					input = JSON.parse(toolCallRequest.args)
 				} catch {
-					input = toolCallRequest.toolArguments
+					input = toolCallRequest.args
 				}
 				this.addContentBlock(messages, "assistant", {
 					type: "tool_use",
 					id: toolCallRequest.requestId,
-					name: toolCallRequest.toolName,
+					name: toolCallRequest.name,
 					input: input,
 				})
 				continue
@@ -160,8 +160,8 @@ export class AnthropicMessagesMapper {
 				items.push({
 					type: "tool_call",
 					requestId: block.id,
-					toolName: block.name,
-					toolArguments: JSON.stringify(block.input ?? {}),
+					name: block.name,
+					args: JSON.stringify(block.input ?? {}),
 				})
 				continue
 			}

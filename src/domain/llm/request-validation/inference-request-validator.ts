@@ -1,4 +1,4 @@
-import type { InferenceParams } from "@src/domain/loop/instruction/inference"
+import type { InferenceParams } from "@llm/inference"
 import type { ModelSpecification } from "@llm/generative-model"
 import type { RequestValidationRule } from "@llm/request-validation/rule"
 import { ReasoningEffortValidation } from "@llm/request-validation/reasoning-effort"

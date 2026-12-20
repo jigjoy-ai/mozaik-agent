@@ -30,7 +30,7 @@ describe("GeminiGenerateContentMapper.toRequest", () => {
 			params({
 				context: {
 					items: [
-						{ type: "tool_call", requestId: "a", toolName: "clock", toolArguments: "{}" },
+						{ type: "tool_call", requestId: "a", name: "clock", args: "{}" },
 						{
 							type: "tool_call_result",
 							requestId: "a",
@@ -86,7 +86,7 @@ describe("GeminiGenerateContentMapper.toResponse", () => {
 				summary: [],
 			},
 			{ type: "model_message", text: "Checking." },
-			{ type: "tool_call", requestId: "call-2", toolName: "clock", toolArguments: '{"zone":"UTC"}' },
+			{ type: "tool_call", requestId: "call-2", name: "clock", args: '{"zone":"UTC"}' },
 		])
 	})
 
@@ -105,6 +105,6 @@ describe("GeminiGenerateContentMapper.toResponse", () => {
 			candidates: [{ content: { parts: [{ functionCall: { name: "clock" } }] } }],
 		}).items
 
-		expect(items[0]).toMatchObject({ type: "tool_call", requestId: "", toolArguments: "{}" })
+		expect(items[0]).toMatchObject({ type: "tool_call", requestId: "", args: "{}" })
 	})
 })

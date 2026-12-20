@@ -55,7 +55,7 @@ export class OpenAIChatCompletionsMapper {
 				const toolCall = {
 					id: toolCallRequest.requestId,
 					type: "function",
-					function: { name: toolCallRequest.toolName, arguments: toolCallRequest.toolArguments },
+					function: { name: toolCallRequest.name, arguments: toolCallRequest.args },
 				}
 				const last = messages[messages.length - 1]
 				if (last?.role === "assistant") {
@@ -125,8 +125,8 @@ export class OpenAIChatCompletionsMapper {
 			items.push({
 				type: "tool_call",
 				requestId: toolCall.id,
-				toolName: toolCall.function.name,
-				toolArguments: toolCall.function.arguments,
+				name: toolCall.function.name,
+				args: toolCall.function.arguments,
 			})
 		}
 

@@ -52,8 +52,8 @@ export interface ModelMessageItem extends MessageItem {
 export interface ToolCallItem {
 	readonly type: "tool_call"
 	readonly requestId: string
-	readonly toolName: string
-	readonly toolArguments: string
+	readonly name: string
+	readonly args: string
 }
 
 export interface ToolCallResultItem {

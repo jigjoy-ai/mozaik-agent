@@ -2,7 +2,6 @@ import { StructuredOutputFormat } from "@llm/request-validation/structured-outpu
 import type { Context, ModelOutputItem } from "@llm/context"
 import type { ToolDefinition } from "@llm/tool"
 import { TokenUsage } from "@llm/token-usage"
-import { Processor } from "@loop/instruction/processor"
 
 export type InferenceParams = {
 	model: string
@@ -19,8 +18,4 @@ export type InferenceResult = {
 	items: ModelOutputItem[]
 	tokenUsage?: TokenUsage | undefined
 	rawResponse: any
-}
-
-export interface InferenceProcessor extends Processor {
-	run(input: InferenceParams): Promise<InferenceResult>
 }

@@ -1,4 +1,4 @@
-import { InstructionSnapshot } from "@loop/instruction/instruction"
+import { InstructionSnapshot } from "@loop/instruction"
 
 export type LoopSnapshot = {
 	id: string

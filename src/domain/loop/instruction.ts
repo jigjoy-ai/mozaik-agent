@@ -23,3 +23,12 @@ export type InstructionSnapshot = InferenceSnapshot | ToolCallSnapshot
 export abstract class Instruction<Params = unknown, Result = unknown> {
 	abstract run(params: Params): Promise<Result>
 }
+
+export abstract class InferenceInstruction extends Instruction<InferenceParams, InferenceResult> {}
+
+export abstract class ToolCallInstruction extends Instruction<ToolCallParams, ToolCallResult> {}
+
+export interface InstructionRegistry {
+	register(type: string, instruction: Instruction): void
+	get(type: string): Instruction
+}

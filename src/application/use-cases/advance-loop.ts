@@ -1,10 +1,8 @@
 import { Loop } from "@loop/loop"
 import { LoopRepository } from "@loop/repository"
-import { ProcessorRegistry } from "@src/domain/loop/instruction/processor"
+import { InstructionRegistry } from "@loop/instruction"
 import { LoopSnapshot } from "@loop/snapshot"
-import { InstructionResult, InstructionSnapshot } from "@loop/instruction/instruction"
-import { InferenceResult } from "@llm/inference"
-import { ToolCallResult } from "@llm/tool"
+import { InstructionSnapshot } from "@loop/instruction"
 
 export type AdvanceLoopInput = {
 	loopId: string
@@ -13,7 +11,7 @@ export type AdvanceLoopInput = {
 export class AdvanceLoopUseCase {
 	constructor(
 		private readonly loopRepository: LoopRepository,
-		private readonly processorRegistry: ProcessorRegistry,
+		private readonly instructionRegistry: InstructionRegistry,
 	) {}
 
 	async execute(input: AdvanceLoopInput): Promise<LoopSnapshot> {
@@ -27,27 +25,20 @@ export class AdvanceLoopUseCase {
 			throw new Error("No instruction in progress")
 		}
 
-		const processor = this.processorRegistry.get(inProgress.type)
-		if (!processor) {
-			throw new Error("Processor not found")
+		const instruction = this.instructionRegistry.get(inProgress.type)
+		if (!instruction) {
+			throw new Error("Instruction not found")
 		}
 
-		const result: InstructionResult = await processor.run(inProgress.parameters)
+		const result = await instruction.run(inProgress.parameters)
 
-		const snapshot: InstructionSnapshot =
-			inProgress.type === "inference"
-				? {
-						type: inProgress.type,
-						parameters: inProgress.parameters,
-						result: result as InferenceResult,
-					}
-				: {
-						type: "tool_call",
-						parameters: inProgress.parameters,
-						result: result as ToolCallResult,
-					}
+		const snapshot = {
+			type: inProgress.type,
+			parameters: inProgress.parameters,
+			result: result,
+		} as InstructionSnapshot
 
-		loop.finsh(snapshot)
+		loop.finish(snapshot)
 
 		await this.loopRepository.save(loop)
 

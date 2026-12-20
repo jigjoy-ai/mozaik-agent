@@ -10,12 +10,11 @@ export interface Tool {
 }
 
 import { ContextItem } from "@llm/context"
-import { Processor } from "@loop/instruction/processor"
 
 export type ToolCallParams = {
 	readonly requestId: string
-	readonly toolName: string
-	readonly toolArguments: string
+	readonly name: string
+	readonly args: string
 }
 
 export type ToolCallResult = {
@@ -26,8 +25,4 @@ export type ToolCallResult = {
 export type ToolCallSnapshot = {
 	parameters: ToolCallParams
 	result?: ToolCallResult
-}
-
-export interface ToolCallProcessor extends Processor {
-	run(input: ToolCallParams): Promise<ToolCallResult>
 }
