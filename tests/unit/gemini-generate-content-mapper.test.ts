@@ -1,5 +1,5 @@
 import { describe, expect, test } from "@rstest/core"
-import { GeminiGenerateContentMapper } from "@agent/infrastructure/providers/gemini/gemini-generate-content-mapper"
+import { GeminiGenerateContentMapper } from "../../src/infrastructure/providers/gemini/gemini-generate-content-mapper"
 import { clockTool, params } from "./fixtures/conversation"
 
 const mapper = new GeminiGenerateContentMapper()

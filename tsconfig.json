@@ -12,8 +12,13 @@
 		"moduleResolution": "bundler",
 		"types": ["node"],
 		"paths": {
-			"@agent/*": ["./src/agent/*"],
-			"@util/*": ["./src/util/*"]
+			"@domain/*": ["./src/domain/*"],
+			"@application/*": ["./src/application/*"],
+			"@infrastructure/*": ["./src/infrastructure/*"],
+			"@loop/*": ["./src/domain/loop/*"],
+			"@llm/*": ["./src/domain/llm/*"],
+			"@gearbox/*": ["./src/domain/gearbox/*"],
+			"@agent/*": ["./src/domain/agent/*"]
 		},
 		"esModuleInterop": true,
 		"skipLibCheck": true,

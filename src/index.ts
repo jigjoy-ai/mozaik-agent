@@ -1,1 +1,26 @@
-export * from "@agent/index"
+import { AgentRepository } from "./domain/agent/agent-repository"
+import { Agent } from "./domain/agent/agent"
+import { Memory, MemoryFactory } from "./domain/agent/memory"
+import { Loop } from "./domain/loop/loop"
+
+export * from "./types"
+export * from "./agent-module"
+export { AgentRepository, Agent, MemoryFactory, Memory, Loop }
+
+export type * from "./domain/llm/context"
+export type { Tool, ToolDefinition } from "./domain/llm/tool"
+export type { Endpoint } from "./domain/llm/endpoint"
+export type { GenerativeModel, ModelSpecification } from "./domain/llm/generative-model"
+export type { InferenceParams, InferenceResult } from "./domain/instruction/inference"
+export type { ToolCallParams, ToolCallResult } from "./domain/instruction/tool-call"
+export type { Instruction, Inference, ToolCall } from "./domain/loop/instruction"
+export type { LoopCheckpoint } from "./domain/loop/checkpoint"
+export type { LoopHistory } from "./domain/loop/history"
+export type { LoopRepository } from "./domain/loop/repository"
+
+export { SemanticEvent } from "@domain/llm/semantic-event"
+export { supportedModels } from "./infrastructure/providers/supported-models"
+export { AnthropicMessages } from "./infrastructure/providers/anthropic/anthropic-messages"
+export { OpenAIResponses } from "./infrastructure/providers/openai/openai-responses"
+export { OpenAIChatCompletions } from "./infrastructure/providers/openai/openai-chat-completions"
+export { GeminiGenerateContent } from "./infrastructure/providers/gemini/gemini-generate-content"

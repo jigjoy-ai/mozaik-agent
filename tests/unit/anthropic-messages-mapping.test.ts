@@ -1,5 +1,5 @@
 import { describe, expect, test } from "@rstest/core"
-import { AnthropicMessagesMapper } from "@agent/infrastructure/providers/anthropic/anthropic-messages-mapper"
+import { AnthropicMessagesMapper } from "../../src/infrastructure/providers/anthropic/anthropic-messages-mapper"
 import { clockTool, params } from "./fixtures/conversation"
 
 const mapper = new AnthropicMessagesMapper()

@@ -1,0 +1,30 @@
+import type { InferenceParams } from "@domain/instruction/inference"
+import type { RequestValidationRule } from "@llm/request-validation/rule"
+import type { ModelSpecification } from "@llm/generative-model"
+import type { ContextItem } from "@llm/context"
+
+function getContextItemValidationKey(item: ContextItem): string {
+	if (item.type === "user_message") {
+		return "user_message"
+	}
+	if (item.type === "system_message") {
+		return "system_message"
+	}
+	if (item.type === "developer_message") {
+		return "developer_message"
+	}
+	if (item.type === "model_message") {
+		return "model_message"
+	}
+	return item.type
+}
+
+export class ContextValidation implements RequestValidationRule {
+	readonly name = "context"
+
+	isValid(params: InferenceParams, model: ModelSpecification): boolean {
+		return params.context.items.every((item) =>
+			model.supportedContextItemTypes.includes(getContextItemValidationKey(item)),
+		)
+	}
+}

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "@rstest/core"
-import { OpenAIChatCompletionsMapper } from "@agent/infrastructure/providers/openai/openai-chat-completions-mapper"
+import { OpenAIChatCompletionsMapper } from "../../src/infrastructure/providers/openai/openai-chat-completions-mapper"
 import { clockTool, params } from "./fixtures/conversation"
 
 const mapper = new OpenAIChatCompletionsMapper()

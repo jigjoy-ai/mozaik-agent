@@ -1,5 +1,5 @@
 import { describe, expect, test } from "@rstest/core"
-import { OpenAIResponsesMapper } from "@agent/infrastructure/providers/openai/openai-responses-mapper"
+import { OpenAIResponsesMapper } from "../../src/infrastructure/providers/openai/openai-responses-mapper"
 import { clockTool, params } from "./fixtures/conversation"
 
 const mapper = new OpenAIResponsesMapper()

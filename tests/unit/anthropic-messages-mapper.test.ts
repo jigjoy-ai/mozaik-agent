@@ -2,8 +2,8 @@ import { describe, expect, test } from "@rstest/core"
 import {
 	AnthropicMessagesMapper,
 	DEFAULT_MAX_OUTPUT_TOKENS,
-} from "@agent/infrastructure/providers/anthropic/anthropic-messages-mapper"
-import type { InferenceParams } from "@agent/domain/instruction/inference"
+} from "../../src/infrastructure/providers/anthropic/anthropic-messages-mapper"
+import type { InferenceParams } from "../../src/domain/instruction/inference"
 
 const mapper = new AnthropicMessagesMapper()
 
