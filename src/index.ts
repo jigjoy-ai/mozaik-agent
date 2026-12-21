@@ -27,3 +27,16 @@ export { AnthropicMessages } from "@infrastructure/providers/anthropic/anthropic
 export { OpenAIResponses } from "@infrastructure/providers/openai/openai-responses"
 export { OpenAIChatCompletions } from "@infrastructure/providers/openai/openai-chat-completions"
 export { GeminiGenerateContent } from "@infrastructure/providers/gemini/gemini-generate-content"
+
+export type { LoopDirective } from "@loop/directive"
+export type { LoopEvent } from "@loop/event"
+
+export { Gearbox } from "@gearbox/gearbox"
+export type { GearboxMode } from "@gearbox/mode"
+export type { SteeringCommand, SteeringInput } from "@gearbox/steering"
+export { CruiseControlMode } from "@gearbox/modes/cruise-control"
+export { ManualMode } from "@gearbox/modes/manual"
+export { ConditionalMode } from "@gearbox/modes/conditional"
+export { Breakpoint, AndBreakpoint, OrBreakpoint, NotBreakpoint } from "@gearbox/breakpoint"
+export { ToolCallBreakpoint } from "@gearbox/breakpoints/tool-call"
+export { SpecificToolBreakpoint } from "@gearbox/breakpoints/specific-tool"
