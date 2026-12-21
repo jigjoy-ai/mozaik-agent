@@ -19,7 +19,7 @@ A **supple** harness models the domain explicitly. The loop, its instructions an
 
 Both words come from domain-driven design: an anemic model holds data without behavior, and a supple design is one that is easy to understand and change.
 
-Mozaik Agent is built on three ideas, each described as a design pattern in **[A Pattern Language for AI Agents](https://www.aipatterns.io)**.
+Mozaik Agent is built on four ideas, each described as a design pattern in **[A Pattern Language for AI Agents](https://www.aipatterns.io)**.
 
 ## Explicit loop modeling
 
@@ -37,6 +37,21 @@ loop.done // everything the agent has already done
 Because the instruction in progress is just data until it runs, your application decides **when, whether and how** it runs. Approvals, handoffs, pausing and resuming after a restart are all built on that one gap.
 
 Mozaik Agent keeps each instruction as a snapshot (`{ type, parameters, result }`), so a Loop can be saved and restored at any step. The code that runs an instruction stays separate from it.
+
+## Loop steering
+
+**Pattern: [Gearbox](https://www.aipatterns.io/design-patterns/gearbox)**
+
+Backlog keeps the next instruction ready. Gearbox decides when it runs. The same command, such as "advance", can lead to a different next step depending on the mode the Gearbox is in, and you can change the mode while the agent is working.
+
+```ts
+const gearbox = new Gearbox(new CruiseControlMode()) // run each instruction as soon as it is ready
+gearbox.shift(new ManualMode()) // wait for someone to say "advance"
+gearbox.shift(new ConditionalMode(new SpecificToolBreakpoint("delete_file"))) // run on its own, stop before deleting a file
+gearbox.steer(loop, { type: "advance" }) // execute, wait or stop
+```
+
+Breakpoints can be combined with `and`, `or` and `not`. Because the step that is waiting stays in the Loop, an agent that stops can pick up where it left off. That is what lets two agents work at the same time and wait for each other when they have to.
 
 ## Agent behavior rules
 
