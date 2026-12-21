@@ -42,16 +42,30 @@ Mozaik Agent keeps each instruction as a snapshot (`{ type, parameters, result }
 
 **Pattern: [Gearbox](https://www.aipatterns.io/design-patterns/gearbox)**
 
-Backlog keeps the next instruction ready. Gearbox decides when it runs. The same command, such as "advance", can lead to a different next step depending on the mode the Gearbox is in, and you can change the mode while the agent is working.
+Backlog keeps the next instruction ready. Gearbox decides when it runs. The same command can lead to a different next step depending on the mode the Gearbox is in, and you can change the mode while the agent is working.
+
+Here an agent runs on its own, and then a person takes the wheel:
 
 ```ts
-const gearbox = new Gearbox(new CruiseControlMode()) // run each instruction as soon as it is ready
-gearbox.shift(new ManualMode()) // wait for someone to say "advance"
-gearbox.shift(new ConditionalMode(new SpecificToolBreakpoint("delete_file"))) // run on its own, stop before deleting a file
-gearbox.steer(loop, { type: "advance" }) // execute, wait or stop
+const gearbox = new Gearbox(new CruiseControlMode())
+
+// Cruise control: when one instruction finishes, the next one runs straight away.
+gearbox.steer(loop, { type: "instruction_completed" }) // { type: "execute", instruction: loop.inProgress }
+
+// A person wants to check each step. Shift to manual while the agent is working.
+gearbox.shift(new ManualMode())
+
+// Now the agent waits. The next instruction stays in the backlog, untouched.
+gearbox.steer(loop, { type: "instruction_completed" }) // { type: "wait" }
+loop.inProgress // the person can read it, and change it or drop it
+
+// When the person is happy, they advance and that one instruction runs.
+gearbox.steer(loop, { type: "advance" }) // { type: "execute", instruction: loop.inProgress }
 ```
 
-Breakpoints can be combined with `and`, `or` and `not`. Because the step that is waiting stays in the Loop, an agent that stops can pick up where it left off. That is what lets two agents work at the same time and wait for each other when they have to.
+This is why Gearbox fits Backlog so well. Backlog gives the next instruction a place to wait, and Gearbox only decides whether it moves. Shifting gears never loses a step, so the agent picks up exactly where it stopped. The same gap lets two agents work at the same time and wait for each other when they have to.
+
+Other modes are built the same way. `ConditionalMode` runs on its own until a breakpoint is hit, such as `new SpecificToolBreakpoint("delete_file")`, and breakpoints can be combined with `and`, `or` and `not`.
 
 ## Agent behavior rules
 
