@@ -19,7 +19,7 @@ A **supple** harness models the domain explicitly. The loop, its instructions an
 
 Both words come from domain-driven design: an anemic model holds data without behavior, and a supple design is one that is easy to understand and change.
 
-Mozaik Agent is built on three ideas, each described as a design pattern in **[A Pattern Language for AI Agents](https://www.aipatterns.io)**.
+Mozaik Agent is built on four ideas, each described as a design pattern in **[A Pattern Language for AI Agents](https://www.aipatterns.io)**.
 
 ## Explicit loop modeling
 
@@ -37,6 +37,33 @@ loop.done // everything the agent has already done
 Because the instruction in progress is just data until it runs, your application decides **when, whether and how** it runs. Approvals, handoffs, pausing and resuming after a restart are all built on that one gap.
 
 Mozaik Agent keeps each instruction as a snapshot (`{ type, parameters, result }`), so a Loop can be saved and restored at any step. The code that runs an instruction stays separate from it.
+
+## Loop steering
+
+**Pattern: [Gearbox](https://www.aipatterns.io/design-patterns/gearbox)**
+
+Backlog keeps the next instruction ready. Gearbox decides when it runs. The same command can lead to a different next step depending on the mode the Gearbox is in, and you can change the mode while the agent is working.
+
+Here an agent runs on its own, and then a person takes the wheel:
+
+```ts
+const gearbox = new Gearbox(new CruiseControlMode())
+
+// Cruise control: when one instruction finishes, the next one runs straight away.
+gearbox.steer(loop, { type: "instruction_completed" }) // { type: "execute", instruction: loop.inProgress }
+
+// A person wants to check each step. Shift to manual while the agent is working.
+gearbox.shift(new ManualMode())
+
+// Now the agent waits. The next instruction stays in the backlog, untouched.
+gearbox.steer(loop, { type: "instruction_completed" }) // { type: "wait" }
+loop.inProgress // the person can read it, and change it or drop it
+
+// When the person is happy, they advance and that one instruction runs.
+gearbox.steer(loop, { type: "advance" }) // { type: "execute", instruction: loop.inProgress }
+```
+
+Other modes are built the same way. `ConditionalMode` runs on its own until a breakpoint is hit, such as `new SpecificToolBreakpoint("delete_file")`, and breakpoints can be combined with `and`, `or` and `not`.
 
 ## Agent behavior rules
 
