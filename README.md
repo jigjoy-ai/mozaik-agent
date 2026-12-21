@@ -63,8 +63,6 @@ loop.inProgress // the person can read it, and change it or drop it
 gearbox.steer(loop, { type: "advance" }) // { type: "execute", instruction: loop.inProgress }
 ```
 
-This is why Gearbox fits Backlog so well. Backlog gives the next instruction a place to wait, and Gearbox only decides whether it moves. Shifting gears never loses a step, so the agent picks up exactly where it stopped. The same gap lets two agents work at the same time and wait for each other when they have to.
-
 Other modes are built the same way. `ConditionalMode` runs on its own until a breakpoint is hit, such as `new SpecificToolBreakpoint("delete_file")`, and breakpoints can be combined with `and`, `or` and `not`.
 
 ## Agent behavior rules
