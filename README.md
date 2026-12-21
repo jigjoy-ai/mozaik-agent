@@ -19,8 +19,6 @@ A **supple** harness models the domain explicitly. The loop, its instructions an
 
 Both words come from domain-driven design: an anemic model holds data without behavior, and a supple design is one that is easy to understand and change.
 
-Mozaik Agent is built on four ideas, each described as a design pattern in **[A Pattern Language for AI Agents](https://www.aipatterns.io)**.
-
 ## Explicit loop modeling
 
 **Pattern: [Backlog](https://www.aipatterns.io/design-patterns/backlog)**
@@ -127,13 +125,7 @@ Loops are kept in memory unless you say otherwise: pass a `loopRepository` to `i
 
 ## Design philosophy
 
-**The loop is a model, not a side effect.** An agent's progress is state you can read, store and hand over, not something buried in a call stack.
-
-**Instructions are visible before they run.** The harness knows _what_ is about to happen before deciding _how_. That is the foundation for approvals, rules and handoffs.
-
-**Control belongs to the application.** Some instructions run straight away. Others wait for a person, a rule or another agent. The harness doesn't choose for you.
-
-**Patterns, not magic.** Every part of Mozaik Agent maps to a named design pattern you can read about, question and implement yourself.
+In 1977 Christopher Alexander wrote *A Pattern Language*, a shared vocabulary for designing towns and buildings. Software picked up the idea with *Design Patterns*. We want to carry it on for AI agents in **[A Pattern Language for AI Agents](https://www.aipatterns.io)**, and Mozaik Agent is built from those patterns.
 
 ## Contributing
 
