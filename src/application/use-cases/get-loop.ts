@@ -9,10 +9,6 @@ export class GetLoopUseCase {
 		if (!loop) {
 			throw new Error("Loop not found")
 		}
-		return {
-			id: loop.id,
-			inProgress: loop.inProgress,
-			done: loop.done,
-		}
+		return loop.getSnapshot()
 	}
 }

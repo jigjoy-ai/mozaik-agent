@@ -38,10 +38,16 @@ export class AdvanceLoopUseCase {
 			result: result,
 		} as InstructionSnapshot
 
-		loop.finish(snapshot)
+		// The Loop may have been shifted while the instruction was running, so finish the latest version of it.
+		const latest = await this.loopRepository.findById(input.loopId)
+		if (!latest) {
+			throw new Error("Loop not found")
+		}
 
-		await this.loopRepository.save(loop)
+		latest.finish(snapshot)
 
-		return loop.getSnapshot()
+		await this.loopRepository.save(latest)
+
+		return latest.getSnapshot()
 	}
 }

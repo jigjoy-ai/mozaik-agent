@@ -1,3 +1,4 @@
+import { createGearboxMode, GearSpec } from "@gearbox/gear"
 import { Loop } from "@loop/loop"
 import { LoopRepository } from "@loop/repository"
 import { AgentRepository } from "@agent/agent-repository"
@@ -5,6 +6,7 @@ import { LoopSnapshot } from "@loop/snapshot"
 
 export type CreateLoopInput = {
 	agentId: string
+	mode?: GearSpec
 }
 
 export class CreateLoopUseCase {
@@ -14,13 +16,16 @@ export class CreateLoopUseCase {
 	) {}
 
 	async execute(input: CreateLoopInput): Promise<LoopSnapshot> {
+		if (input.mode) {
+			createGearboxMode(input.mode) // reject an invalid gear before it is saved
+		}
+
 		const agent = await this.agentRepository.findById(input.agentId)
 		if (!agent) {
 			throw new Error("Agent not found")
 		}
 
-		const agentRecord = agent.toRecord()
-		const loop = Loop.create()
+		const loop = Loop.create(input.mode)
 		await this.loopRepository.save(loop)
 
 		const snapshot = loop.getSnapshot()
