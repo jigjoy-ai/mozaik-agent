@@ -1,4 +1,3 @@
-import { AdvanceLoopUseCase } from "@application/use-cases/advance-loop"
 import { CreateAgentUseCase } from "@application/use-cases/create-agent"
 import { CreateLoopUseCase } from "@application/use-cases/create-loop"
 import { GetLoopUseCase } from "@application/use-cases/get-loop"
@@ -8,13 +7,10 @@ import { SteerLoopUseCase } from "@application/use-cases/steer-loop"
 import type { AgentDependencies } from "./agent-dependencies"
 
 export function createAgentUseCases(deps: AgentDependencies) {
-	const advanceLoop = new AdvanceLoopUseCase(deps.loopRepository, deps.instructionRegistry)
-
 	return {
 		createAgent: new CreateAgentUseCase(deps.agentRepository),
 		createLoop: new CreateLoopUseCase(deps.agentRepository, deps.loopRepository),
-		advanceLoop,
-		steerLoop: new SteerLoopUseCase(deps.loopRepository, advanceLoop),
+		steerLoop: new SteerLoopUseCase(deps.loopRepository, deps.instructionRegistry),
 		shiftLoop: new ShiftLoopUseCase(deps.loopRepository),
 		setBreakpoint: new SetBreakpointUseCase(deps.loopRepository),
 		getLoop: new GetLoopUseCase(deps.loopRepository),
