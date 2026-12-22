@@ -4,7 +4,6 @@ import { AgentRepository } from "@agent/agent-repository"
 import { LoopRepository } from "@loop/repository"
 import { Tool, ToolDefinition } from "@llm/tool"
 import { InstructionRegistry } from "@loop/instruction"
-import { AdvanceLoopInput } from "@application/use-cases/advance-loop"
 import { SetBreakpointInput } from "@application/use-cases/set-breakpoint"
 import { CreateLoopInput } from "@application/use-cases/create-loop"
 import { ShiftLoopInput } from "@application/use-cases/shift-loop"
@@ -27,7 +26,6 @@ type AgentModuleConfig = {
 type AgentModule = {
 	createAgent: (input: CreateAgentParams) => Promise<AgentRecord>
 	registerTool: (name: string, tool: Tool) => void
-	advanceLoop: (input: AdvanceLoopInput) => Promise<LoopSnapshot>
 	steerLoop: (input: SteerLoopInput) => Promise<SteerLoopResult>
 	shiftLoop: (input: ShiftLoopInput) => Promise<LoopSnapshot>
 	setBreakpoint: (input: SetBreakpointInput) => Promise<LoopSnapshot>

@@ -1,5 +1,4 @@
 import { Command, CommandContract } from "@jigjoy/mozaik-rule-engine"
-import { AdvanceLoopInput } from "@application/use-cases/advance-loop"
 import { AgentUseCases } from "./agent-use-cases"
 import { CreateAgentParams } from "./types"
 import { CreateLoopInput } from "@application/use-cases/create-loop"
@@ -12,13 +11,6 @@ const registerAgentCommands = (useCases: AgentUseCases) => {
 	class CreateAgentCommand implements CommandContract<CreateAgentParams> {
 		invoke(input: CreateAgentParams): unknown {
 			return useCases.createAgent.execute(input)
-		}
-	}
-
-	@Command({ name: "advance-loop" })
-	class AdvanceLoopCommand implements CommandContract<AdvanceLoopInput> {
-		invoke(input: AdvanceLoopInput): unknown {
-			return useCases.advanceLoop.execute(input)
 		}
 	}
 

@@ -76,8 +76,6 @@ const { directive } = await steerLoop({ loopId: loop.id, command: "advance" })
 directive.type // "execute", "wait" or "stop"
 ```
 
-`advanceLoop` skips the Gearbox and always runs the instruction in progress.
-
 ## Agent behavior rules
 
 **Pattern: [Behavior Policy](https://www.aipatterns.io/design-patterns/behavior-policy)**
@@ -106,7 +104,7 @@ Create an agent and a Loop, start working on an instruction, and decide when it 
 import { initAgentModule, resolveAgentModule } from "@jigjoy/mozaik-agent"
 
 initAgentModule()
-const { createAgent, createLoop, setBreakpoint, advanceLoop, getLoop } = resolveAgentModule()
+const { createAgent, createLoop, setBreakpoint, steerLoop, getLoop } = resolveAgentModule()
 
 const agent = await createAgent({ name: "assistant", instruction: "You are a helpful assistant.", tools: [] })
 const loop = await createLoop({ agentId: agent.id })
@@ -128,7 +126,7 @@ await setBreakpoint({
 const { inProgress } = await getLoop(loop.id)
 
 // Run it. The result lands in `done`.
-await advanceLoop({ loopId: loop.id })
+await steerLoop({ loopId: loop.id, command: "advance" })
 
 const { done } = await getLoop(loop.id)
 console.log(done[done.length - 1].result)

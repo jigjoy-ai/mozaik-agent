@@ -1,8 +1,9 @@
-import type { AdvanceLoopUseCase } from "@application/use-cases/advance-loop"
 import { createGearboxMode } from "@gearbox/gear"
 import { Gearbox } from "@gearbox/gearbox"
 import type { SteeringCommand } from "@gearbox/steering"
 import type { LoopDirective } from "@loop/directive"
+import type { InstructionRegistry, InstructionSnapshot } from "@loop/instruction"
+import type { Loop } from "@loop/loop"
 import type { LoopRepository } from "@loop/repository"
 import type { LoopSnapshot } from "@loop/snapshot"
 
@@ -20,22 +21,39 @@ export type SteerLoopResult = {
 export class SteerLoopUseCase {
 	constructor(
 		private readonly loopRepository: LoopRepository,
-		private readonly advanceLoop: AdvanceLoopUseCase,
+		private readonly instructionRegistry: InstructionRegistry,
 	) {}
 
 	async execute(input: SteerLoopInput): Promise<SteerLoopResult> {
-		const loop = await this.loopRepository.findById(input.loopId)
-		if (!loop) {
-			throw new Error("Loop not found")
-		}
+		const loop = await this.findLoop(input.loopId)
 
 		const gearbox = new Gearbox(createGearboxMode(loop.mode))
 		const directive = gearbox.steer(loop, { type: input.command })
 
-		if (directive.type === "execute") {
-			return { directive, loop: await this.advanceLoop.execute({ loopId: loop.id }) }
+		if (directive.type !== "execute") {
+			return { directive, loop: loop.getSnapshot() }
 		}
 
-		return { directive, loop: loop.getSnapshot() }
+		const finished = await this.run(directive.instruction)
+
+		// The Loop may have been shifted while the instruction was running, so finish the latest version of it.
+		const latest = await this.findLoop(input.loopId)
+		latest.finish(finished)
+		await this.loopRepository.save(latest)
+
+		return { directive, loop: latest.getSnapshot() }
+	}
+
+	private async run({ type, parameters }: InstructionSnapshot): Promise<InstructionSnapshot> {
+		const result = await this.instructionRegistry.get(type).run(parameters)
+		return { type, parameters, result } as InstructionSnapshot
+	}
+
+	private async findLoop(id: string): Promise<Loop> {
+		const loop = await this.loopRepository.findById(id)
+		if (!loop) {
+			throw new Error("Loop not found")
+		}
+		return loop
 	}
 }
