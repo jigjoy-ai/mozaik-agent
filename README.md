@@ -63,6 +63,21 @@ gearbox.steer(loop, { type: "advance" }) // { type: "execute", instruction: loop
 
 Other modes are built the same way. `ConditionalMode` runs on its own until a breakpoint is hit, such as `new SpecificToolBreakpoint("delete_file")`, and breakpoints can be combined with `and`, `or` and `not`.
 
+With the agent module you don't handle the Gearbox yourself. Each Loop keeps its mode, described as plain data, so it is saved and restored with the Loop:
+
+```ts
+const loop = await createLoop({ agentId: agent.id, mode: { type: "cruise_control" } }) // the default
+
+// Stop before the agent deletes anything.
+await shiftLoop({ loopId: loop.id, mode: { type: "conditional", stopAt: { type: "tool", name: "delete_file" } } })
+
+// The Gearbox decides whether the instruction in progress runs.
+const { directive } = await steerLoop({ loopId: loop.id, command: "advance" })
+directive.type // "execute", "wait" or "stop"
+```
+
+`advanceLoop` skips the Gearbox and always runs the instruction in progress.
+
 ## Agent behavior rules
 
 **Pattern: [Behavior Policy](https://www.aipatterns.io/design-patterns/behavior-policy)**

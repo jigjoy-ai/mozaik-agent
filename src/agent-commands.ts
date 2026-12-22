@@ -4,6 +4,8 @@ import { AgentUseCases } from "./agent-use-cases"
 import { CreateAgentParams } from "./types"
 import { CreateLoopInput } from "@application/use-cases/create-loop"
 import { SetBreakpointInput } from "@application/use-cases/set-breakpoint"
+import { ShiftLoopInput } from "@application/use-cases/shift-loop"
+import { SteerLoopInput } from "@application/use-cases/steer-loop"
 
 const registerAgentCommands = (useCases: AgentUseCases) => {
 	@Command({ name: "create-agent" })
@@ -17,6 +19,20 @@ const registerAgentCommands = (useCases: AgentUseCases) => {
 	class AdvanceLoopCommand implements CommandContract<AdvanceLoopInput> {
 		invoke(input: AdvanceLoopInput): unknown {
 			return useCases.advanceLoop.execute(input)
+		}
+	}
+
+	@Command({ name: "steer-loop" })
+	class SteerLoopCommand implements CommandContract<SteerLoopInput> {
+		invoke(input: SteerLoopInput): unknown {
+			return useCases.steerLoop.execute(input)
+		}
+	}
+
+	@Command({ name: "shift-loop" })
+	class ShiftLoopCommand implements CommandContract<ShiftLoopInput> {
+		invoke(input: ShiftLoopInput): unknown {
+			return useCases.shiftLoop.execute(input)
 		}
 	}
 
