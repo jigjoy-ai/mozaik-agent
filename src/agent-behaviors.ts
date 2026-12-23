@@ -2,7 +2,7 @@ import { Behavior, BehaviorContract } from "@jigjoy/mozaik-epigenetics"
 import { AgentUseCases } from "./agent-use-cases"
 import { CreateAgentParams } from "./types"
 import { CreateLoopInput } from "@application/use-cases/create-loop"
-import { SetBreakpointInput } from "@application/use-cases/set-breakpoint"
+import { SetInstructionInput } from "@application/use-cases/set-instruction"
 import { ShiftLoopInput } from "@application/use-cases/shift-loop"
 import { SteerLoopInput } from "@application/use-cases/steer-loop"
 
@@ -35,10 +35,10 @@ const registerAgentBehaviors = (useCases: AgentUseCases) => {
 		}
 	}
 
-	@Behavior({ name: "set-breakpoint" })
-	class SetBreakpointBehavior implements BehaviorContract<SetBreakpointInput> {
-		perform(input: SetBreakpointInput): unknown {
-			return useCases.setBreakpoint.execute(input)
+	@Behavior({ name: "set-instruction" })
+	class SetInstructionBehavior implements BehaviorContract<SetInstructionInput> {
+		perform(input: SetInstructionInput): unknown {
+			return useCases.setInstruction.execute(input)
 		}
 	}
 

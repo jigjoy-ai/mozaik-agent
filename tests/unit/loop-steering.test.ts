@@ -47,7 +47,7 @@ describe("steering a loop", () => {
 	async function startLoop(tool: string, mode?: GearSpec): Promise<string> {
 		const agent = await useCases.createAgent.execute({ name: "a", instruction: "i", tools: [] })
 		const loop = await useCases.createLoop.execute({ agentId: agent.id, mode })
-		await useCases.setBreakpoint.execute({ loopId: loop.id, instruction: toolCall(tool) })
+		await useCases.setInstruction.execute({ loopId: loop.id, instruction: toolCall(tool) })
 		return loop.id
 	}
 

@@ -21,7 +21,7 @@ function initAgentModule(config: AgentModuleConfig = {}) {
 		},
 		steerLoop: (input) => useCases.steerLoop.execute(input),
 		shiftLoop: (input) => useCases.shiftLoop.execute(input),
-		setBreakpoint: (input) => useCases.setBreakpoint.execute(input),
+		setInstruction: (input) => useCases.setInstruction.execute(input),
 		createLoop: (input) => useCases.createLoop.execute(input),
 		getLoop: (id) => useCases.getLoop.execute(id),
 	}
