@@ -1,7 +1,7 @@
 import { AgentModule, AgentModuleConfig } from "./types"
 import { createAgentDependencies } from "./agent-dependencies"
 import { createAgentUseCases } from "./agent-use-cases"
-import { registerAgentCommands } from "./agent-commands"
+import { registerAgentBehaviors } from "./agent-behaviors"
 
 let module: AgentModule | undefined
 
@@ -12,7 +12,7 @@ function initAgentModule(config: AgentModuleConfig = {}) {
 
 	const dependencies = createAgentDependencies(config)
 	const useCases = createAgentUseCases(dependencies)
-	registerAgentCommands(useCases)
+	registerAgentBehaviors(useCases)
 
 	module = {
 		createAgent: (input) => useCases.createAgent.execute(input),
