@@ -104,13 +104,13 @@ Create an agent and a Loop, start working on an instruction, and decide when it 
 import { initAgentModule, resolveAgentModule } from "@jigjoy/mozaik-agent"
 
 initAgentModule()
-const { createAgent, createLoop, setBreakpoint, steerLoop, getLoop } = resolveAgentModule()
+const { createAgent, createLoop, setInstruction, steerLoop, getLoop } = resolveAgentModule()
 
 const agent = await createAgent({ name: "assistant", instruction: "You are a helpful assistant.", tools: [] })
 const loop = await createLoop({ agentId: agent.id })
 
-// Start working on an inference. Nothing has run yet.
-await setBreakpoint({
+// Set the instruction to work on. Nothing has run yet, and the next one can be set when this one is done.
+await setInstruction({
 	loopId: loop.id,
 	instruction: {
 		type: "inference",

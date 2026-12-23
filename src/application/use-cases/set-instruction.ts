@@ -2,15 +2,15 @@ import { InstructionSnapshot } from "@loop/instruction"
 import { LoopSnapshot } from "@loop/snapshot"
 import { LoopRepository } from "@loop/repository"
 
-export type SetBreakpointInput = {
+export type SetInstructionInput = {
 	loopId: string
 	instruction: InstructionSnapshot
 }
 
-export class SetBreakpointUseCase {
+export class SetInstructionUseCase {
 	constructor(private readonly loopRepository: LoopRepository) {}
 
-	async execute(input: SetBreakpointInput): Promise<LoopSnapshot> {
+	async execute(input: SetInstructionInput): Promise<LoopSnapshot> {
 		const loop = await this.loopRepository.findById(input.loopId)
 		if (!loop) {
 			throw new Error("Loop not found")
