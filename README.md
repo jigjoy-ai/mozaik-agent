@@ -80,9 +80,9 @@ directive.type // "execute", "wait" or "stop"
 
 **Pattern: [DNA](https://www.aipatterns.io/design-patterns/dna)**
 
-Rules that must always hold are hardcoded, not left to the prompt. Each rule is a gene that connects a situation to a behavior: "a tool call that deletes files waits for approval", "a revision that is out of date is rejected".
+Agent behavior is enforced by code, not left to the prompt, and swappable at runtime. An agent's DNA is its list of behaviors, and each one is connected to a situation: "a tool call that deletes files waits for approval", "a revision that is out of date is rejected".
 
-Genes are checked while an instruction is in progress, before it runs. They live in code you can read, test and version, through [Mozaik DNA](https://github.com/jigjoy-ai/mozaik-dna).
+The DNA is checked while an instruction is in progress, before it runs. Change the list and the agent behaves differently from the next check on. It is built with [Mozaik DNA](https://github.com/jigjoy-ai/mozaik-dna).
 
 ## LLM gateway
 
