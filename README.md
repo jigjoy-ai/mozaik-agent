@@ -82,7 +82,7 @@ directive.type // "execute", "wait" or "stop"
 
 What an agent may do is decided by rules, not by hoping the prompt holds. A rule connects a condition to an action: "a tool call that deletes files waits for approval", "a revision that is out of date is rejected".
 
-Rules run at the moment an instruction is in progress, before it executes. They live in code you can read, test and version, through [Mozaik Rule Engine](https://github.com/jigjoy-ai/mozaik-rule-engine).
+Rules run at the moment an instruction is in progress, before it executes. They live in code you can read, test and version, through [Mozaik Epigenetics](https://github.com/jigjoy-ai/mozaik-epigenetics).
 
 ## LLM gateway
 

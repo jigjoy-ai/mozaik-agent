@@ -73,13 +73,13 @@
 	"dependencies": {
 		"@anthropic-ai/sdk": "^1.6.0",
 		"@google/genai": "^2.6.0",
-		"@jigjoy/mozaik-rule-engine": "^0.0.2",
+		"@jigjoy/mozaik-epigenetics": "^0.1.0",
 		"@modelcontextprotocol/sdk": "^1.32.2",
 		"dotenv": "^17.4.1",
 		"openai": "^6.38.0",
 		"zod": "^4.3.6"
 	},
 	"peerDependencies": {
-		"@jigjoy/mozaik-rule-engine": "^0.0.2"
+		"@jigjoy/mozaik-epigenetics": "^0.1.0"
 	}
 }
