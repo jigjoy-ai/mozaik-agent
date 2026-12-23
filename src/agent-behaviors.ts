@@ -1,4 +1,4 @@
-import { Behavior, BehaviorContract } from "@jigjoy/mozaik-epigenetics"
+import { Behavior, BehaviorContract } from "@jigjoy/mozaik-dna"
 import { AgentUseCases } from "./agent-use-cases"
 import { CreateAgentParams } from "./types"
 import { CreateLoopInput } from "@application/use-cases/create-loop"

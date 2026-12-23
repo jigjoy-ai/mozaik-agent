@@ -76,13 +76,13 @@ const { directive } = await steerLoop({ loopId: loop.id, command: "advance" })
 directive.type // "execute", "wait" or "stop"
 ```
 
-## Agent behavior rules
+## Agent DNA
 
-**Pattern: [Behavior Policy](https://www.aipatterns.io/design-patterns/behavior-policy)**
+**Pattern: [DNA](https://www.aipatterns.io/design-patterns/dna)**
 
-What an agent may do is decided by rules, not by hoping the prompt holds. A rule connects a condition to an action: "a tool call that deletes files waits for approval", "a revision that is out of date is rejected".
+Rules that must always hold are hardcoded, not left to the prompt. Each rule is a gene that connects a situation to a behavior: "a tool call that deletes files waits for approval", "a revision that is out of date is rejected".
 
-Rules run at the moment an instruction is in progress, before it executes. They live in code you can read, test and version, through [Mozaik Epigenetics](https://github.com/jigjoy-ai/mozaik-epigenetics).
+Genes are checked while an instruction is in progress, before it runs. They live in code you can read, test and version, through [Mozaik DNA](https://github.com/jigjoy-ai/mozaik-dna).
 
 ## LLM gateway
 
