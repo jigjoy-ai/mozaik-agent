@@ -1,6 +1,6 @@
 import { createGearboxMode } from "@gearbox/gear"
 import { Gearbox } from "@gearbox/gearbox"
-import type { SteeringCommand } from "@gearbox/steering"
+import type { SteeringCommand, SteeringInput } from "@gearbox/steering"
 import type { LoopDirective } from "@loop/directive"
 import type { InstructionRegistry, InstructionSnapshot } from "@loop/instruction"
 import type { Loop } from "@loop/loop"
@@ -13,7 +13,7 @@ export type SteerLoopInput = {
 }
 
 export type SteerLoopResult = {
-	// What the Gearbox decided: only "execute" runs the instruction in progress.
+	// What the Gearbox decided about the command. After "execute", `loop` shows where the Loop came to rest.
 	directive: LoopDirective
 	loop: LoopSnapshot
 }
@@ -25,23 +25,30 @@ export class SteerLoopUseCase {
 	) {}
 
 	async execute(input: SteerLoopInput): Promise<SteerLoopResult> {
-		const loop = await this.findLoop(input.loopId)
+		let loop = await this.findLoop(input.loopId)
+		const directive = this.steer(loop, { type: input.command })
 
-		const gearbox = new Gearbox(createGearboxMode(loop.mode))
-		const directive = gearbox.steer(loop, { type: input.command })
-
-		if (directive.type !== "execute") {
-			return { directive, loop: loop.getSnapshot() }
+		let current = directive
+		while (current.type === "execute") {
+			loop = await this.runAndFinish(input.loopId, current.instruction)
+			current = this.steer(loop, { type: "instruction_completed" })
 		}
 
-		const finished = await this.run(directive.instruction)
+		return { directive, loop: loop.getSnapshot() }
+	}
+
+	private steer(loop: Loop, input: SteeringInput): LoopDirective {
+		return new Gearbox(createGearboxMode(loop.mode)).steer(loop, input)
+	}
+
+	private async runAndFinish(loopId: string, instruction: InstructionSnapshot): Promise<Loop> {
+		const finished = await this.run(instruction)
 
 		// The Loop may have been shifted while the instruction was running, so finish the latest version of it.
-		const latest = await this.findLoop(input.loopId)
+		const latest = await this.findLoop(loopId)
 		latest.finish(finished)
 		await this.loopRepository.save(latest)
-
-		return { directive, loop: latest.getSnapshot() }
+		return latest
 	}
 
 	private async run({ type, parameters }: InstructionSnapshot): Promise<InstructionSnapshot> {

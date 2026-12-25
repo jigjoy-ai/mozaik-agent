@@ -1,6 +1,7 @@
 import { GearSpec } from "@gearbox/gear"
 import { LoopSnapshot } from "@loop/snapshot"
 import { InstructionSnapshot } from "@loop/instruction"
+import { getPendingInstruction } from "@loop/pending-instruction"
 
 const DEFAULT_GEAR: GearSpec = { type: "cruise_control" }
 
@@ -48,7 +49,8 @@ export class Loop {
 
 		this.done.push(snapshot)
 
-		this.inProgress = undefined
+		// The next instruction is ready before anyone decides whether it runs.
+		this.inProgress = getPendingInstruction(this.done)
 	}
 
 	restore(snapshot: StoredLoopSnapshot): void {

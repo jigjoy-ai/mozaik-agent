@@ -71,7 +71,8 @@ const loop = await createLoop({ agentId: agent.id, mode: { type: "cruise_control
 // Stop before the agent deletes anything.
 await shiftLoop({ loopId: loop.id, mode: { type: "conditional", stopAt: { type: "tool", name: "delete_file" } } })
 
-// The Gearbox decides whether the instruction in progress runs.
+// The Gearbox decides whether the instruction in progress runs. In cruise control one advance
+// runs inferences and tool calls until the model answers; in manual it runs one instruction.
 const { directive } = await steerLoop({ loopId: loop.id, command: "advance" })
 directive.type // "execute", "wait" or "stop"
 ```
