@@ -23,12 +23,13 @@ Both words come from domain-driven design: an anemic model holds data without be
 
 **Pattern: [Backlog](https://www.aipatterns.io/design-patterns/backlog)**
 
-An agent's work is a backlog of instructions: an inference or a tool call. The Loop keeps the instruction **in progress** and the instructions that are **done**, like a team's backlog.
+An agent's work is a backlog of instructions: an inference or a tool call. The Loop keeps the instructions **to do**, the one **in progress** and the ones that are **done**, like a team's backlog.
 
 ```ts
 loop.startWorking(instruction) // the next inference or tool call, before it runs
 loop.inProgress // anyone can read it: a person, a rule, another agent
-loop.finish(snapshot) // the instruction with its result
+loop.finish(snapshot) // the instruction with its result; the next one to do is now in progress
+loop.todo // the tool calls the model asked for, then the inference that sees their results
 loop.done // everything the agent has already done
 ```
 

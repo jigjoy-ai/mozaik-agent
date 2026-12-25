@@ -3,6 +3,8 @@ import { createAgentDependencies } from "@src/agent-dependencies"
 import { AgentUseCases, createAgentUseCases } from "@src/agent-use-cases"
 import { supportedModels } from "@infrastructure/providers/supported-models"
 import type { GearSpec } from "@gearbox/gear"
+import { Loop } from "@loop/loop"
+import type { LoopSnapshot } from "@loop/snapshot"
 import type { ModelOutputItem } from "@llm/context"
 import type { InferenceParams } from "@llm/inference"
 
@@ -87,10 +89,19 @@ describe("continuing a loop after an instruction completes", () => {
 		const first = await advance(loopId)
 		expect(first.loop.done).toHaveLength(1)
 		expect(first.loop.inProgress).toMatchObject({ type: "tool_call", parameters: { name: "read_file" } })
+		expect(first.loop.todo.map(({ type }) => type)).toEqual(["tool_call", "inference"])
 		expect(calls).toEqual([])
 
 		await advance(loopId)
 		expect(calls).toEqual(["read_file"])
+	})
+
+	it("keeps what is left to do when restored from a saved snapshot", async () => {
+		const { loop } = await advance(await startLoop({ type: "manual" }))
+		const saved = JSON.parse(JSON.stringify(loop)) as LoopSnapshot
+
+		expect(Loop.rehydrate(saved).todo).toEqual(saved.todo)
+		expect(saved.todo).toHaveLength(2)
 	})
 
 	it("stops before the tool at a breakpoint", async () => {
