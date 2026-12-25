@@ -1,6 +1,6 @@
 import { GearboxMode } from "@gearbox/mode"
 import { Loop } from "@loop/loop"
-import { SteeringCommand } from "@gearbox/steering"
+import { SteeringInput } from "@gearbox/steering"
 import { LoopDirective } from "@loop/directive"
 
 export class Gearbox {
@@ -10,7 +10,7 @@ export class Gearbox {
 		this.mode = mode
 	}
 
-	steer(loop: Loop, command: SteeringCommand): LoopDirective {
-		return this.mode.decide(loop, command)
+	steer(loop: Loop, input: SteeringInput): LoopDirective {
+		return this.mode.decide(loop, input)
 	}
 }

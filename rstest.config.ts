@@ -5,8 +5,6 @@ export default defineConfig({
 	testEnvironment: "node",
 	// Discover unit and integration suites under tests/.
 	include: ["tests/**/*.{test,spec}.ts"],
-	// Seed dummy provider credentials before any suite runs.
-	setupFiles: ["./tests/setup.ts"],
 	// Read the project's path aliases (@agent, @util) from tsconfig.
 	source: {
 		tsconfigPath: "./tsconfig.json",

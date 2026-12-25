@@ -23,12 +23,13 @@ Both words come from domain-driven design: an anemic model holds data without be
 
 **Pattern: [Backlog](https://www.aipatterns.io/design-patterns/backlog)**
 
-An agent's work is a backlog of instructions: an inference or a tool call. The Loop keeps the instruction **in progress** and the instructions that are **done**, like a team's backlog.
+An agent's work is a backlog of instructions: an inference or a tool call. The Loop keeps the instructions **to do**, the one **in progress** and the ones that are **done**, like a team's backlog.
 
 ```ts
 loop.startWorking(instruction) // the next inference or tool call, before it runs
 loop.inProgress // anyone can read it: a person, a rule, another agent
-loop.finish(snapshot) // the instruction with its result
+loop.finish(snapshot) // the instruction with its result; the next one to do is now in progress
+loop.todo // the tool calls the model asked for, then the inference that sees their results
 loop.done // everything the agent has already done
 ```
 
@@ -71,7 +72,8 @@ const loop = await createLoop({ agentId: agent.id, mode: { type: "cruise_control
 // Stop before the agent deletes anything.
 await shiftLoop({ loopId: loop.id, mode: { type: "conditional", stopAt: { type: "tool", name: "delete_file" } } })
 
-// The Gearbox decides whether the instruction in progress runs.
+// The Gearbox decides whether the instruction in progress runs. In cruise control one advance
+// runs inferences and tool calls until the model answers; in manual it runs one instruction.
 const { directive } = await steerLoop({ loopId: loop.id, command: "advance" })
 directive.type // "execute", "wait" or "stop"
 ```
